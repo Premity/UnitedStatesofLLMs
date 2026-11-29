@@ -279,7 +279,7 @@ the LLM client, prompt rendering, turn bookkeeping, and citation grounding.
 harder than attacking one, and the presenter sets the quality ceiling for the
 entire debate — an attacker can only test the case it is given. The judge must
 distinguish a sound objection from a merely plausible one. Those two roles run
-on frontier models; the attackers run locally and unmetered.
+on the largest models; the attackers run on smaller ones, all on free tiers.
 
 **Mandate separation is enforced in three places:** the system prompts state
 what each attacker must *leave to its counterpart*; `AttackerRole` is one class
@@ -355,7 +355,7 @@ model emits Citation {type, instrument, article|case_id+paragraph|rule_number}
 | `resolved` | Locator exists; corpus text attached | — |
 | `unresolved` | Instrument **is** indexed; locator absent | **Yes** |
 | `out_of_corpus` | Instrument never indexed | **No** — unverifiable ≠ invented |
-| `misquoted` | Locator resolves; quoted text absent from span | **Yes** |
+| `misquoted` | Locator resolves; quoted text absent from span | **No**: reported apart, as the misquote rate |
 
 > ### ⚠ Semantic invariant
 >
@@ -517,9 +517,8 @@ consumes. D-vs-B inherits that weakness; D-vs-E does not. Its *n* is set so that
 total model calls match arm D on the same case, and the comparison is reported
 whichever way it falls.
 
-> **Status:** `arms.py` implements A–D. Arm E requires compute-matched sampling
-> and an aggregation rule over the samples; neither is written. Tracked in
-> [ISSUES.md](../ISSUES.md).
+> **Status:** `evaluation/harness/arms.py` implements all five arms. Arm E's
+> confidence is its judge's, not the samples' agreement (ADR 0011, amended).
 
 ### 9.2 Ground truth
 
@@ -539,7 +538,8 @@ which the harness excludes from retrieval so the answer cannot be read back.
 | **ECE** | `calibration.py` | Bucketed confidence–accuracy gap | ✓ |
 | **Overconfidence** | `calibration.py` | `mean_confidence − accuracy` | ✓ |
 | Citation validity | `citations.py` | Share resolving cleanly | ✓ |
-| **Fabrication rate** | `citations.py` | `(unresolved + misquoted) / total` | ✓ |
+| **Fabrication rate** | `citations.py` | `unresolved / (total − out_of_corpus)` | ✓ |
+| Misquote rate | `citations.py` | `misquoted / (total − out_of_corpus)`, reported apart | ✓ |
 | Attacker independence | `independence.py` | Jaccard + target overlap | ✓ |
 | Reasoning overlap | `reasoning_overlap.py` | Did it rest on the tribunal's grounds? Hand-scored rubric | ✓ (scoring after #26) |
 
@@ -777,7 +777,8 @@ between machines (ADR 0014) · evaluation harness, metrics, report and arms A–
 with frozen settings · Docker stacks · CI · documentation.
 
 The scored run (GitHub #26) is done: all five arms on the three core cases and
-one stretch case, in `evaluation/reports/`.
+one stretch case, in `evaluation/reports/`. The extended tier has run too, so
+18 cases are scored; see `evaluation/reports/write-up-eighteen-cases.md`.
 
 ### 14.2 Not implemented, or not done
 
@@ -785,7 +786,6 @@ one stretch case, in `evaluation/reports/`.
 | --- | --- | --- |
 | Judgments and UN resolutions unfetched (by decision) | Citations to them resolve `out_of_corpus` | Nothing; stated in results |
 | Reasoning overlap scored by hand (GitHub #27) | No reasoning-overlap figures yet | That column of the report |
-| The `extended` case tier not yet run | Twenty cases exist; four have results | A larger comparison |
 | No held-out case set | Nothing measures generalisation | Claims beyond the dev cases |
 | Sprite artwork | SVG figures instead (WONTFIX) | Cosmetic only |
 
