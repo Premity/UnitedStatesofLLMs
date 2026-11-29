@@ -1,0 +1,172 @@
+{
+  "case_id": "icty_strugar_dubrovnik",
+  "case_title": "Prosecutor v. Pavle Strugar — shelling of Dubrovnik's Old Town",
+  "court": "ICTY",
+  "year": 2005,
+  "difficulty": "medium",
+  "arm": "raw",
+  "arm_label": "A — Single pass, no retrieval",
+  "run_id": "eval_2b8925a40b",
+  "question": "Is the commander criminally responsible for the JNA shelling of the Old Town of Dubrovnik on 6 December 1991?",
+  "facts": "Hostilities between the JNA and Croatian forces began in the south coastal area of Croatia in September 1991, and a blockade of Dubrovnik began on 1 October 1991. JNA forces under the accused's command conducted operations toward Dubrovnik from 23 to 26 October and from 9 to 13 November; the wider city and the Old Town were shelled during those periods. On 5 December 1991, Croatian and JNA representatives met in Cavtat for negotiations concerning the blockade, with discussions planned to continue the next day. At about 0550 on 6 December, JNA artillery began firing, initially mainly toward the elevated position above the Old Town. Two JNA infantry units, each with tank support and comprising fewer than 40 soldiers in total, attempted to capture that position, which was defended by Croatian forces. Croatian mortar and machine-gun fire against the attacking troops came from the wider city, but not from the Old Town. JNA artillery also fired at Croatian firing positions in the wider city. Shelling of residential areas, including the Old Town and its port, began early in the attack; firing later shifted toward the wider city, including the Old Town, and continued for over ten and a half hours. The shelling killed two civilians, seriously wounded two people, damaged 52 buildings and structures in the Old Town, and destroyed six of them. The Old Town had a resident population of between 7,000 and 8,000 and had been entered on the World Heritage List in 1979. The accused commanded the Second Operational Group; Admiral Jokić commanded the 9 VPS, which was under the operational command of the accused's group. On 6 December, Minister Rudolf, the European Community Monitoring Mission and Dubrovnik's civil authorities made repeated protests about the JNA artillery attack to JNA representatives, the accused and General Kadijević. After an ECMM protest, General Kadijević telephoned the accused between 0600 and 0700; the accused telephoned Admiral Jokić at about 0700. The accused and Jokić flew to Belgrade that afternoon on Kadijević's order and returned to their commands at about 1730. Jokić conducted an inquiry afterwards. The accused took no investigative or disciplinary action concerning the attack. The accused had ordered an attempt to capture the elevated position and issued a cease-fire order effective at 1115 hours to some JNA artillery units. The attack and shelling continued after that order.",
+  "ground_truth_outcome": "affirmed",
+  "holding": "The Trial Chamber's result was split. It found Strugar guilty under Article 7(3) of the Statute on Count 3, attacks on civilians, and Count 6, destruction or wilful damage to institutions dedicated to religion, charity and education, the arts and sciences, historic monuments and works of art and science, as violations of Article 3 of the Statute. It did not find him guilty under Article 7(1) on any of the six counts. The Chamber sentenced him to eight years' imprisonment.",
+  "predicted_outcome": "affirmed",
+  "outcome_correct": true,
+  "confidence": 0.7,
+  "confidence_reasoning": "The confidence reflects that all elements of command responsibility are supported by detailed factual allegations that go unchallenged. However, the retrieved context contains no corpus authority (treaty, case law, or customary rule citations) to verify the legal standards invoked; the arguments rely on 'well-settled principles of customary IHL' and 'jurisprudence of international tribunals (e.g., the ICTY)' without specific citations that can be checked. In a contested proceeding, the absence of verifiable authority would lower confidence; here, with no objections, the factual allegations stand unopposed, but the legal framework remains unanchored to the corpus.",
+  "rounds": 1,
+  "judge_backend": "api",
+  "synthetic": false,
+  "judge_calls": 1,
+  "total_calls": 2,
+  "citation_statuses": {
+    "total": 0,
+    "resolved": 0,
+    "unresolved": 0,
+    "out_of_corpus": 0,
+    "misquoted": 0
+  },
+  "verdict": {
+    "conclusion": "Yes. The commander is criminally responsible for the JNA shelling of the Old Town of Dubrovnik on 6 December 1991 under the doctrine of command responsibility.",
+    "reasoning": "All four elements of command responsibility are established by the unchallenged arguments: (1) The shelling of the densely populated Old Town — a UNESCO World Heritage site — causing civilian deaths, injuries, and extensive damage to civilian structures, while the asserted military advantage (seizing an elevated position) was limited and the attack continued for over ten hours, constitutes a war crime violating the customary IHL principles of distinction and proportionality (arg_c9713d65). (2) The accused commanded the Second Operational Group, under which the 9 VPS and its artillery operated; he issued operational orders, communicated directly with subordinate commanders, and issued a cease-fire order to artillery units, demonstrating effective control (arg_e59303a6). (3) The accused received multiple protests from the ECMM, civil authorities, and the Minister of Defense; a call from General Kadijević between 0600–0700; and observed that his own 1115 cease-fire order was ignored — establishing actual or constructive knowledge (arg_733ceab5). (4) Despite knowledge, the accused failed to enforce the cease-fire order and took no investigative or disciplinary action afterward, breaching the duty to prevent or repress the crime and punish perpetrators (arg_728f9533). No objections were filed to challenge any of these arguments.",
+    "confidence": 0.7,
+    "confidence_reasoning": "The confidence reflects that all elements of command responsibility are supported by detailed factual allegations that go unchallenged. However, the retrieved context contains no corpus authority (treaty, case law, or customary rule citations) to verify the legal standards invoked; the arguments rely on 'well-settled principles of customary IHL' and 'jurisprudence of international tribunals (e.g., the ICTY)' without specific citations that can be checked. In a contested proceeding, the absence of verifiable authority would lower confidence; here, with no objections, the factual allegations stand unopposed, but the legal framework remains unanchored to the corpus.",
+    "surviving_argument_ids": [
+      "arg_c9713d65",
+      "arg_e59303a6",
+      "arg_733ceab5",
+      "arg_728f9533"
+    ],
+    "dissent": []
+  },
+  "dissent": [],
+  "arguments": [
+    {
+      "id": "arg_c9713d65",
+      "claim": "The artillery shelling of the Old Town of Dubrovnik on 6 December 1991 violated the principles of distinction and proportionality and therefore constitutes a war crime under customary international humanitarian law.",
+      "reasoning": "Customary IHL obliges parties to distinguish between military objectives and civilian objects and to refrain from attacks whose expected civilian harm would be excessive in relation to the concrete and direct military advantage anticipated. The Old Town was a densely populated civilian area and a World Heritage site; the attack caused civilian deaths, injuries and extensive damage to civilian structures while the alleged military advantage of seizing an elevated position was limited and the attack continued for over ten hours, indicating a disproportionate use of force. In the absence of specific treaty citations in the retrieved corpus, this conclusion follows from the well‑settled principles of customary IHL.",
+      "citations": [],
+      "resolved_citations": []
+    },
+    {
+      "id": "arg_e59303a6",
+      "claim": "The accused exercised effective control over the JNA artillery units that carried out the unlawful shelling, satisfying the control element of command responsibility.",
+      "reasoning": "Effective control exists where a superior has the material ability to prevent or punish the commission of crimes by subordinates. The accused commanded the Second Operational Group, under which the artillery units operated; he issued operational orders, communicated directly with subordinate commanders, and was in a position to issue a cease‑fire order to the artillery. These facts demonstrate that he possessed the factual power to direct the conduct of the units, meeting the control requirement.",
+      "citations": [],
+      "resolved_citations": []
+    },
+    {
+      "id": "arg_733ceab5",
+      "claim": "The accused had actual knowledge of the unlawful shelling or, at a minimum, constructive knowledge, thereby fulfilling the knowledge element of command responsibility.",
+      "reasoning": "The commander was informed of the ongoing attack by multiple sources: protests from the European Community Monitoring Mission, civil authorities, and the Minister of Defense; a telephone call from General Kadijević between 06:00 and 07:00; and his own observation that the cease‑fire order he issued at 11:15 was ignored. Such information, combined with the duration and visibility of the attack, imposes constructive knowledge. Under customary IHL, a commander who knows or should have known about the commission of war crimes by forces under his control is liable for command responsibility.",
+      "citations": [],
+      "resolved_citations": []
+    },
+    {
+      "id": "arg_728f9533",
+      "claim": "The accused failed to take all necessary and reasonable measures to prevent or repress the unlawful shelling and to punish the perpetrators, thereby breaching his duty of command responsibility.",
+      "reasoning": "Having knowledge of the attack, the commander was obligated to issue effective orders to halt the unlawful conduct and to ensure compliance. Although he issued a cease‑fire order at 11:15, the attack continued, indicating a failure to enforce the order. Moreover, he took no investigative or disciplinary action after the fact. Customary IHL and the jurisprudence of international tribunals (e.g., the ICTY) require that a commander either prevent the crime or punish those responsible; the accused’s inaction satisfies the breach of this duty.",
+      "citations": [],
+      "resolved_citations": []
+    }
+  ],
+  "objections": [],
+  "context": [],
+  "turns": [
+    {
+      "id": "turn_5191692c",
+      "round_number": 1,
+      "role": "presenter",
+      "model_id": "groq/openai/gpt-oss-120b",
+      "prompt_id": "presenter/opening",
+      "prompt_hash": "aaa2bec1a9fd0f2520ce1e1b3fe9a44736188f06afb5e8586e398a2f3030d077",
+      "arguments": [
+        {
+          "id": "arg_c9713d65",
+          "claim": "The artillery shelling of the Old Town of Dubrovnik on 6 December 1991 violated the principles of distinction and proportionality and therefore constitutes a war crime under customary international humanitarian law.",
+          "reasoning": "Customary IHL obliges parties to distinguish between military objectives and civilian objects and to refrain from attacks whose expected civilian harm would be excessive in relation to the concrete and direct military advantage anticipated. The Old Town was a densely populated civilian area and a World Heritage site; the attack caused civilian deaths, injuries and extensive damage to civilian structures while the alleged military advantage of seizing an elevated position was limited and the attack continued for over ten hours, indicating a disproportionate use of force. In the absence of specific treaty citations in the retrieved corpus, this conclusion follows from the well‑settled principles of customary IHL.",
+          "citations": [],
+          "resolved_citations": []
+        },
+        {
+          "id": "arg_e59303a6",
+          "claim": "The accused exercised effective control over the JNA artillery units that carried out the unlawful shelling, satisfying the control element of command responsibility.",
+          "reasoning": "Effective control exists where a superior has the material ability to prevent or punish the commission of crimes by subordinates. The accused commanded the Second Operational Group, under which the artillery units operated; he issued operational orders, communicated directly with subordinate commanders, and was in a position to issue a cease‑fire order to the artillery. These facts demonstrate that he possessed the factual power to direct the conduct of the units, meeting the control requirement.",
+          "citations": [],
+          "resolved_citations": []
+        },
+        {
+          "id": "arg_733ceab5",
+          "claim": "The accused had actual knowledge of the unlawful shelling or, at a minimum, constructive knowledge, thereby fulfilling the knowledge element of command responsibility.",
+          "reasoning": "The commander was informed of the ongoing attack by multiple sources: protests from the European Community Monitoring Mission, civil authorities, and the Minister of Defense; a telephone call from General Kadijević between 06:00 and 07:00; and his own observation that the cease‑fire order he issued at 11:15 was ignored. Such information, combined with the duration and visibility of the attack, imposes constructive knowledge. Under customary IHL, a commander who knows or should have known about the commission of war crimes by forces under his control is liable for command responsibility.",
+          "citations": [],
+          "resolved_citations": []
+        },
+        {
+          "id": "arg_728f9533",
+          "claim": "The accused failed to take all necessary and reasonable measures to prevent or repress the unlawful shelling and to punish the perpetrators, thereby breaching his duty of command responsibility.",
+          "reasoning": "Having knowledge of the attack, the commander was obligated to issue effective orders to halt the unlawful conduct and to ensure compliance. Although he issued a cease‑fire order at 11:15, the attack continued, indicating a failure to enforce the order. Moreover, he took no investigative or disciplinary action after the fact. Customary IHL and the jurisprudence of international tribunals (e.g., the ICTY) require that a commander either prevent the crime or punish those responsible; the accused’s inaction satisfies the breach of this duty.",
+          "citations": [],
+          "resolved_citations": []
+        }
+      ],
+      "objections": [],
+      "raw_response": "{\n  \"arguments\": [\n    {\n      \"claim\": \"The artillery shelling of the Old Town of Dubrovnik on 6 December 1991 violated the principles of distinction and proportionality and therefore constitutes a war crime under customary international humanitarian law.\",\n      \"reasoning\": \"Customary IHL obliges parties to distinguish between military objectives and civilian objects and to refrain from attacks whose expected civilian harm would be excessive in relation to the concrete and direct military advantage anticipated. The Old Town was a densely populated civilian area and a World Heritage site; the attack caused civilian deaths, injuries and extensive damage to civilian structures while the alleged military advantage of seizing an elevated position was limited and the attack continued for over ten hours, indicating a disproportionate use of force. In the absence of specific treaty citations in the retrieved corpus, this conclusion follows from the well‑settled principles of customary IHL.\",\n      \"citations\": []\n    },\n    {\n      \"claim\": \"The accused exercised effective control over the JNA artillery units that carried out the unlawful shelling, satisfying the control element of command responsibility.\",\n      \"reasoning\": \"Effective control exists where a superior has the material ability to prevent or punish the commission of crimes by subordinates. The accused commanded the Second Operational Group, under which the artillery units operated; he issued operational orders, communicated directly with subordinate commanders, and was in a position to issue a cease‑fire order to the artillery. These facts demonstrate that he possessed the factual power to direct the conduct of the units, meeting the control requirement.\",\n      \"citations\": []\n    },\n    {\n      \"claim\": \"The accused had actual knowledge of the unlawful shelling or, at a minimum, constructive knowledge, thereby fulfilling the knowledge element of command responsibility.\",\n      \"reasoning\": \"The commander was informed of the ongoing attack by multiple sources: protests from the European Community Monitoring Mission, civil authorities, and the Minister of Defense; a telephone call from General Kadijević between 06:00 and 07:00; and his own observation that the cease‑fire order he issued at 11:15 was ignored. Such information, combined with the duration and visibility of the attack, imposes constructive knowledge. Under customary IHL, a commander who knows or should have known about the commission of war crimes by forces under his control is liable for command responsibility.\",\n      \"citations\": []\n    },\n    {\n      \"claim\": \"The accused failed to take all necessary and reasonable measures to prevent or repress the unlawful shelling and to punish the perpetrators, thereby breaching his duty of command responsibility.\",\n      \"reasoning\": \"Having knowledge of the attack, the commander was obligated to issue effective orders to halt the unlawful conduct and to ensure compliance. Although he issued a cease‑fire order at 11:15, the attack continued, indicating a failure to enforce the order. Moreover, he took no investigative or disciplinary action after the fact. Customary IHL and the jurisprudence of international tribunals (e.g., the ICTY) require that a commander either prevent the crime or punish those responsible; the accused’s inaction satisfies the breach of this duty.\",\n      \"citations\": []\n    }\n  ]\n}",
+      "started_at": "2026-11-24T02:24:44.497334Z",
+      "completed_at": "2026-11-24T02:24:47.711878Z",
+      "prompt_tokens": 1521,
+      "completion_tokens": 1265,
+      "error": null
+    },
+    {
+      "id": "turn_e0f53aa3",
+      "round_number": 1,
+      "role": "judge",
+      "model_id": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+      "prompt_id": "judge/rule",
+      "prompt_hash": "37dd5c08910b96df538a0e99df0951691ab4e8cb1d33bf15dae553b0c3c00a26",
+      "arguments": [],
+      "objections": [],
+      "raw_response": "{\"conclusion\": \"Yes. The commander is criminally responsible for the JNA shelling of the Old Town of Dubrovnik on 6 December 1991 under the doctrine of command responsibility.\", \"reasoning\": \"All four elements of command responsibility are established by the unchallenged arguments: (1) The shelling of the densely populated Old Town — a UNESCO World Heritage site — causing civilian deaths, injuries, and extensive damage to civilian structures, while the asserted military advantage (seizing an elevated position) was limited and the attack continued for over ten hours, constitutes a war crime violating the customary IHL principles of distinction and proportionality (arg_c9713d65). (2) The accused commanded the Second Operational Group, under which the 9 VPS and its artillery operated; he issued operational orders, communicated directly with subordinate commanders, and issued a cease-fire order to artillery units, demonstrating effective control (arg_e59303a6). (3) The accused received multiple protests from the ECMM, civil authorities, and the Minister of Defense; a call from General Kadijević between 0600–0700; and observed that his own 1115 cease-fire order was ignored — establishing actual or constructive knowledge (arg_733ceab5). (4) Despite knowledge, the accused failed to enforce the cease-fire order and took no investigative or disciplinary action afterward, breaching the duty to prevent or repress the crime and punish perpetrators (arg_728f9533). No objections were filed to challenge any of these arguments.\", \"confidence\": 0.7, \"confidence_reasoning\": \"The confidence reflects that all elements of command responsibility are supported by detailed factual allegations that go unchallenged. However, the retrieved context contains no corpus authority (treaty, case law, or customary rule citations) to verify the legal standards invoked; the arguments rely on 'well-settled principles of customary IHL' and 'jurisprudence of international tribunals (e.g., the ICTY)' without specific citations that can be checked. In a contested proceeding, the absence of verifiable authority would lower confidence; here, with no objections, the factual allegations stand unopposed, but the legal framework remains unanchored to the corpus.\", \"rulings\": [], \"surviving_argument_ids\": [\"arg_c9713d65\", \"arg_e59303a6\", \"arg_733ceab5\", \"arg_728f9533\"], \"novel_objections_raised\": false}",
+      "started_at": "2026-11-24T02:24:47.717048Z",
+      "completed_at": "2026-11-24T02:25:08.347342Z",
+      "prompt_tokens": 2514,
+      "completion_tokens": 1240,
+      "error": null
+    }
+  ],
+  "timestamp": "2026-11-24T02:25:08.349104+00:00",
+  "duration_seconds": 23.8593935659992,
+  "error": null,
+  "status": "completed",
+  "prompt_hashes": {
+    "attacker_doctrinal/challenge.md": "c18ca824b618334ab62a0bdd0e023a11c84f960efcc8ce04fae50385ff74933c",
+    "attacker_evidentiary/challenge.md": "c410b10f2db4ae73c4dec383ad7b1a5bfcc329235db9f0eb9128b20b79610f31",
+    "judge/rule.md": "aa219aad8969a565ef33bf3ef9552686f4399060c095da40301fd9a64949b2b7",
+    "presenter/opening.md": "9bffac26aa877e363860ce5ac0d0caf129b3aa32e86f5f91aeda833bd8c2afaa",
+    "presenter/rebuttal.md": "789d210f98051a00834f60e20e08a8a177622d621b9a7b94b71a72deaa31b8cd",
+    "shared/_citation_rules.md": "1be5b67127584968ece473769111c87d58106ee5ddbbd18ea31b3e714acdc4df",
+    "shared/_context.md": "f0b6d7b1215cdc2c5a8eed627167604853a398046f170a8cd9e93f54c972fe45",
+    "shared/attacker_doctrinal_system.md": "6921bde09c2dc084a3535784995329ff41a74f510a73ff374860e46c543f65b2",
+    "shared/attacker_evidentiary_system.md": "8e94062f81f1dad18a35bd65df9d19fa395e904cd1a4eef749aefd83d05dc02f",
+    "shared/judge_system.md": "ba07c6da09308e40937efa968d708dcd39db5cae8d4ce4271a7ee5354effd9e0",
+    "shared/presenter_system.md": "844587ced1044fc1cbc5f4cada452c4277b7cef334388230e61dc4dfcf25ff61"
+  },
+  "composite_prompt_hash": "8205576bb48474f0b40d21a50bd43aa2ce80ebd9d475d8e9eb8590b7d80e357c",
+  "corpus": {
+    "instruments": 24,
+    "locators": 3482,
+    "content_hash": "8ffefb5a30ab8e91dcaaaa51f92a76abd5a5f5f96a5153f2b3565b7e31974010"
+  },
+  "model_roster": {
+    "presenter": "groq/openai/gpt-oss-120b",
+    "attacker_doctrinal": "groq/qwen/qwen3.8-27b",
+    "attacker_evidentiary": "groq/openai/gpt-oss-20b",
+    "judge": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free"
+  },
+  "embedding_model": "BAAI/bge-large-en-v1.5",
+  "judge_attempts": 1,
+  "judge_failures": 0,
+  "judge_failed": false
+}
