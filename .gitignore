@@ -3,12 +3,15 @@
 .env.local
 .env.*.local
 !.env.example
+# API keys for rotating evaluation runs (scripts/eval_rotate.py).
+.keys/
 
 # ── Python ────────────────────────────────────────────────────────────────────
 __pycache__/
 *.py[cod]
 *.egg-info/
 .venv/
+.uv-python/
 venv/
 dist/
 build/
@@ -32,7 +35,13 @@ data/cache/
 data/index/
 data/runs/
 data/eval/
+# Results kept aside from data/eval/ or written with --output-dir: they hold
+# the retrieved corpus text in each result's context field.
+data/eval-*/
 data/logs/
+# Index bundles hold the corpus text; they travel privately, never in the repo.
+data/bundles/
+data/scratch
 *.log
 
 # Keep the directory structure so a fresh clone has somewhere to write.
@@ -67,3 +76,16 @@ docker-compose.local.yml
 
 # Figure generator bytecode
 docs/diagrams/__pycache__/
+
+# Scratch artwork. This repository is public, and src/img/ holds reference
+# images that are not cleared for it -- courtroom.png is the Ace Attorney
+# courtroom, (c) Capcom, kept locally while the room was being drawn (see
+# "Courtroom background art" in ISSUES.md). The rule stays for that reason.
+#
+# The favicon source is the exception: it is the project's own emblem, and
+# the icons under public/ are generated from it by
+# scripts/build_favicons.py, which cannot run without it.
+# Written as a contents glob, not `src/img/`: git does not descend into an
+# excluded directory, so a negation inside one never takes effect.
+runtime/frontend/src/img/*
+!runtime/frontend/src/img/favicon.png

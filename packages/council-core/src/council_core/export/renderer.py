@@ -67,7 +67,14 @@ def render_markdown(artifact: RunArtifact) -> str:
     out.append("")
     out.append(verdict.conclusion)
     out.append("")
-    out.append(f"**Confidence:** {verdict.confidence:.0%}")
+    # Band first: a bare percentage in a document that leaves the system reads
+    # as a measured quantity, and this is the judge's own estimate.
+    out.append(f"**Confidence:** {verdict.confidence_band()} ({verdict.confidence:.2f})")
+    out.append("")
+    out.append(
+        "*Self-reported by the judge model, not scored against decided cases. "
+        "The reasoning below is the part that can be checked.*"
+    )
     if verdict.confidence_reasoning:
         out.append("")
         out.append(f"> {verdict.confidence_reasoning}")
@@ -108,6 +115,11 @@ def render_markdown(artifact: RunArtifact) -> str:
             out.append(f"### {i}. {obj.ground}")
             out.append("")
             out.append(f"**Raised by:** {obj.raised_by.value.replace('_', ' ').title()}  ")
+            # Counsel's own rating, attributed as such: self-reported and
+            # advisory, never a finding of the court. Omitted when unrated,
+            # including on runs recorded before the field existed.
+            if obj.severity:
+                out.append(f"**Counsel rated it:** {obj.severity.value}  ")
             if target:
                 out.append(f"**Against:** {target.claim}")
             out.append("")
@@ -140,7 +152,7 @@ def render_markdown(artifact: RunArtifact) -> str:
     out.append(
         f"Tokens: {meta.total_prompt_tokens:,} prompt / "
         f"{meta.total_completion_tokens:,} completion. "
-        f"Corpus `{meta.corpus_version or 'unknown'}`. "
+        f"Corpus `{meta.corpus.describe() if meta.corpus else 'not recorded'}`. "
         f"Council v{meta.council_version}."
     )
     out.append("")

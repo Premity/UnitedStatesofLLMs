@@ -140,7 +140,7 @@ streams and the artifact records.
 | `question` | required | |
 | `facts` | `""` | |
 | `rounds` | `"auto"` | Fixed int, or judge-terminated |
-| `max_rounds` | `3` | Hard ceiling, 1–5 |
+| `max_rounds` | `2` | Hard ceiling, 1–3. 2 is the evaluated configuration |
 | `enabled_attackers` | both | Ablation arms vary this |
 | `retrieval_enabled` | `true` | False for arm A |
 | `top_k` | `8` | |
@@ -167,10 +167,11 @@ Everything needed to reproduce a run.
 
 | Field | Why it matters |
 | --- | --- |
-| `role_models` | Model ids **as resolved** — if config said `ollama/qwen3.5` and Ollama served `qwen3.5:14b-q4`, that is what is recorded |
+| `role_models` | Model ids **as resolved** — if config said `ollama/qwen3.5` and Ollama served `qwen3.5:9b-q4`, that is what is recorded |
 | `temperatures`, `seed` | Sampling settings |
 | `prompt_hashes` | Detects silent prompt drift — a result cannot be attributed to a prompt that has since changed |
-| `corpus_version` | Which index the retrieval came from |
+| `corpus` | Which citation index resolved the run's citations: instrument count, locator count, and a SHA-256 of the entries (`CorpusIdentity`). `null` on artifacts from before it was recorded, meaning not recorded, never a default |
+| `corpus_version` | Never populated; kept so stored artifacts validate. Superseded by `corpus` |
 | `total_*_tokens` | Cost audit; three roles run on quota-limited tiers |
 
 ### `RunArtifact`
@@ -183,7 +184,12 @@ it.
 
 ## Evaluation types
 
-### `EvaluationCase`
+### `Case`
+
+Defined in `council_core.models.case`, not in `evaluation/`, so the API can
+parse a case file without importing the harness (ADR 0013). The tiers
+(`CORE_CASE_IDS`, `STRETCH_CASE_IDS`) and the loaders stay in
+`evaluation/harness/cases.py`.
 
 | Field | Shown to the system? |
 | --- | --- |
@@ -191,6 +197,24 @@ it.
 | `holding`, `outcome`, `key_reasoning` | **Never** — ground truth |
 | `difficulty` | No — used for breakdowns |
 | `source_case_id` | No — excluded from retrieval so the answer cannot be read back |
+
+### `PublicCase`
+
+What `Case.public()` returns, and what `GET /cases` serves: `id`, `title`,
+`court`, `year`, `question`, `facts`, `difficulty`. A separate model rather than
+a filtered dump of `Case`, so a field added to `Case` stays out of it until
+added here on purpose. A test fails if any field in the table above marked
+ground truth appears in it.
+
+### Evaluation result
+
+One JSON file per arm and case in `data/eval/<arm>/<case_id>.json`, written by
+`evaluation/harness/run.py`. Besides the outcome, confidence and citation
+counts, it records `prompt_hashes`, `composite_prompt_hash`, `model_roster`,
+`judge_backend`, `embedding_model` and `corpus` (the same `CorpusIdentity` a run
+artifact carries). The report refuses to combine results whose `corpus`
+differs, or whose roster, prompt set or embedding model differs, including a
+result that does not record one: absence is its own value, never a match.
 
 ### `Arm`
 

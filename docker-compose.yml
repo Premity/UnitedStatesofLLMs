@@ -37,22 +37,25 @@ services:
     environment:
       QDRANT_URL: "http://qdrant:6333"
       QDRANT_COLLECTION: "${QDRANT_COLLECTION:-ihl_corpus}"
-      EMBEDDING_MODEL: "${EMBEDDING_MODEL:-BAAI/bge-m3}"
+      EMBEDDING_MODEL: "${EMBEDDING_MODEL:-BAAI/bge-large-en-v1.5}"
       LOG_LEVEL: "${LOG_LEVEL:-INFO}"
 
       # Model roster — see .env.example for the full set.
-      COUNCIL_PRESENTER_MODEL: "${COUNCIL_PRESENTER_MODEL:-mistral/magistral-medium-latest}"
-      COUNCIL_ATTACKER_DOCTRINAL_MODEL: "${COUNCIL_ATTACKER_DOCTRINAL_MODEL:-ollama/qwen3.5:14b}"
-      COUNCIL_ATTACKER_EVIDENTIARY_MODEL: "${COUNCIL_ATTACKER_EVIDENTIARY_MODEL:-ollama/gemma3:12b}"
-      COUNCIL_JUDGE_MODEL: "${COUNCIL_JUDGE_MODEL:-gemini/gemini-2.5-pro}"
+      COUNCIL_PRESENTER_MODEL: "${COUNCIL_PRESENTER_MODEL:-groq/openai/gpt-oss-120b}"
+      COUNCIL_ATTACKER_DOCTRINAL_MODEL: "${COUNCIL_ATTACKER_DOCTRINAL_MODEL:-groq/qwen/qwen3.8-27b}"
+      COUNCIL_ATTACKER_EVIDENTIARY_MODEL: "${COUNCIL_ATTACKER_EVIDENTIARY_MODEL:-groq/openai/gpt-oss-20b}"
+      COUNCIL_JUDGE_MODEL: "${COUNCIL_JUDGE_MODEL:-openrouter/nvidia/nemotron-3-ultra-550b-a55b:free}"
       COUNCIL_OLLAMA_BASE_URL: "${COUNCIL_OLLAMA_BASE_URL:-http://host.docker.internal:11434}"
 
-      MISTRAL_API_KEY: "${MISTRAL_API_KEY:-}"
+      GROQ_API_KEY: "${GROQ_API_KEY:-}"
       GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
+      OPENROUTER_API_KEY: "${OPENROUTER_API_KEY:-}"
       CLOUDFLARE_API_KEY: "${CLOUDFLARE_API_KEY:-}"
       CLOUDFLARE_ACCOUNT_ID: "${CLOUDFLARE_ACCOUNT_ID:-}"
     volumes:
       - ./data:/data
+      # The picker's cases. Dev only: held_out/ is scored once and not served.
+      - ./evaluation/cases/dev:/cases/dev:ro
     networks:
       - council-net
     # Lets the container reach an Ollama running on the host. On Linux this

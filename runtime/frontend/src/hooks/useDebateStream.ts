@@ -1,6 +1,11 @@
 import { useCallback, useRef } from "react";
 
 import { api } from "@/api/client";
+import {
+  FLOURISH_MS,
+  headlineObjection,
+} from "@/components/courtroom/ObjectionFlourish";
+import { isRole } from "@/lib/roles";
 import { useCourtStore } from "@/store/courtStore";
 import type { DebateConfig, Objection, Turn, Verdict } from "@/types";
 
@@ -18,7 +23,7 @@ import type { DebateConfig, Objection, Turn, Verdict } from "@/types";
 export function useDebateStream() {
   const abortRef = useRef<AbortController | null>(null);
 
-  const { startRun, addTurn, setVerdict, setError, showFlourish } =
+  const { startRun, addTurn, roleStarted, setVerdict, setError, showFlourish } =
     useCourtStore();
 
   const stop = useCallback(() => {
@@ -64,15 +69,32 @@ export function useDebateStream() {
 
             switch (event.name) {
               case "start":
-                startRun(JSON.parse(event.data).run_id as string);
+                // The start event carries only a run id (see the API
+                // contract), so the question comes from the config we sent.
+                startRun(JSON.parse(event.data).run_id as string, {
+                  question: config.question,
+                  facts: config.facts,
+                });
+                break;
+
+              case "role_started":
+                // Who is generating, straight from the graph. An unknown
+                // role is ignored rather than shown: a node added to the
+                // graph that the courtroom has no bench for would otherwise
+                // appear as an empty figure.
+                {
+                  const { role } = JSON.parse(event.data) as { role: unknown };
+                  if (isRole(role)) roleStarted(role);
+                }
                 break;
 
               case "turn": {
                 const turn = JSON.parse(event.data) as Turn;
                 addTurn(turn);
                 // An attacker's first objection gets the OBJECTION! flourish.
-                if (turn.objections.length > 0) {
-                  flourishFor(turn.objections[0], showFlourish);
+                const headline = headlineObjection(turn.objections);
+                if (headline) {
+                  flourishFor(headline, showFlourish);
                 }
                 break;
               }
@@ -99,7 +121,7 @@ export function useDebateStream() {
         abortRef.current = null;
       }
     },
-    [addTurn, setError, setVerdict, showFlourish, startRun, stop],
+    [addTurn, roleStarted, setError, setVerdict, showFlourish, startRun, stop],
   );
 
   return { start, stop };
@@ -111,7 +133,7 @@ function flourishFor(
   show: (o: Objection | null) => void,
 ): void {
   show(objection);
-  window.setTimeout(() => show(null), 1400);
+  window.setTimeout(() => show(null), FLOURISH_MS);
 }
 
 interface Frame {

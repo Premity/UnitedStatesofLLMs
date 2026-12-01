@@ -67,6 +67,35 @@ class ObjectionDisposition(StrEnum):
     """The judge did not reach it. A gap worth surfacing, not hiding."""
 
 
+class ObjectionSeverity(StrEnum):
+    """How hard an objection hits, as the attacker that raised it rates it.
+
+    Self-reported, and that is the point: it is the attacker's claim about its
+    own objection, recorded so the judge's ruling can be read against it. An
+    objection rated `FATAL` and overruled is a different entry in a dissent log
+    than a `MINOR` one overruled, and the evaluation can weigh the two
+    differently rather than counting objections as interchangeable.
+
+    Not a confidence score. A model asked for a number invents precision it
+    does not have (`Verdict.confidence_band()` makes the same argument about
+    the judge's confidence), so this is three named steps with a stated
+    meaning each. It is
+    advisory: the judge rules on the reasoning, never on the label.
+
+    Optional on the model. Runs recorded before this field existed have no
+    severity, and a missing value means "not stated" -- never `MINOR`.
+    """
+
+    FATAL = "fatal"
+    """If sustained, the argument fails entirely."""
+
+    MATERIAL = "material"
+    """The argument survives but must be narrowed or qualified."""
+
+    MINOR = "minor"
+    """Worth recording, but the argument stands substantially as put."""
+
+
 class Argument(BaseModel):
     """A single load-bearing proposition advanced by the presenter."""
 
@@ -93,12 +122,30 @@ class Objection(BaseModel):
     """A challenge raised by one of the attackers against a specific argument."""
 
     id: str = Field(default_factory=lambda: f"obj_{uuid4().hex[:8]}")
-    raised_by: Role
+    raised_by: Role = Field(
+        default=Role.ATTACKER_DOCTRINAL,
+        description=(
+            "Which attacker raised this. The attacker prompts' JSON examples never "
+            "show this field, so the model never supplies it; AttackerRole.run() "
+            "overwrites it unconditionally with the true role after parsing. The "
+            "default here exists only so that omission validates — it is never "
+            "the value actually recorded."
+        ),
+    )
     target_argument_id: str = Field(description="The `Argument.id` under challenge.")
     ground: str = Field(description="The basis of the objection, in one sentence.")
     reasoning: str
     citations: list[Citation] = Field(default_factory=list)
     resolved_citations: list[ResolvedCitation] = Field(default_factory=list)
+
+    severity: ObjectionSeverity | None = Field(
+        default=None,
+        description=(
+            "How hard the attacker says this objection hits. Self-reported and "
+            "advisory; the judge rules on the reasoning. None means the model did "
+            "not state one, or the run predates the field -- not that it is minor."
+        ),
+    )
 
     disposition: ObjectionDisposition = ObjectionDisposition.UNADDRESSED
     disposition_reasoning: str | None = Field(
@@ -133,7 +180,7 @@ class Turn(BaseModel):
 
 
 class Verdict(BaseModel):
-    """The judge's ruling, with calibrated confidence and the dissent log."""
+    """The judge's ruling, its stated confidence, and the dissent log."""
 
     conclusion: str = Field(description="The holding, stated plainly.")
     reasoning: str = Field(description="How the surviving arguments support it.")
@@ -142,8 +189,11 @@ class Verdict(BaseModel):
         ge=0.0,
         le=1.0,
         description=(
-            "Calibrated probability the conclusion is correct. Scored against "
-            "tribunal outcomes via Brier score in the evaluation harness."
+            "The judge's own probability that the conclusion is correct. Self-reported, "
+            "not measured: whether these numbers track how often the system is right is "
+            "what the evaluation harness scores, via Brier score and ECE. Until an "
+            "evaluation has been run, present it as the judge's estimate rather than a "
+            "calibrated quantity."
         ),
     )
     confidence_reasoning: str = Field(
@@ -159,6 +209,24 @@ class Verdict(BaseModel):
             "the judge's stated reason for rejecting it."
         ),
     )
+
+    def confidence_band(self) -> str:
+        """The confidence as the band the judge was instructed to use.
+
+        Thresholds from `prompts/shared/judge_system.md`: 0.9+ settled law,
+        0.5-0.7 genuinely contested, below 0.5 the opposing position is more
+        likely right. Reported alongside the number because a bare figure
+        reads as a measurement, and this one is not.
+
+        Mirrored by `bandFor` in the frontend; change both together.
+        """
+        if self.confidence >= 0.9:
+            return "settled"
+        if self.confidence >= 0.7:
+            return "supported"
+        if self.confidence >= 0.5:
+            return "contested"
+        return "against"
 
 
 class DebateConfig(BaseModel):
@@ -178,7 +246,10 @@ class DebateConfig(BaseModel):
             "attackers raise no novel objections. Always bounded by max_rounds."
         ),
     )
-    max_rounds: int = Field(default=3, ge=1, le=5, description="Hard upper bound.")
+    # Default 2: the configuration the evaluation scores (arms C and D), so the
+    # app's default is the system that was tested. A third round is allowed
+    # but was not evaluated. Lowering the cap rejects a stored run above it.
+    max_rounds: int = Field(default=2, ge=1, le=3, description="Hard upper bound.")
 
     enabled_attackers: list[Role] = Field(
         default_factory=lambda: [Role.ATTACKER_DOCTRINAL, Role.ATTACKER_EVIDENTIARY],

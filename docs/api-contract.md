@@ -30,6 +30,41 @@ instead of merely down.
 
 ---
 
+## Cases
+
+Prepared questions for the question form's picker. These return **question and
+facts only**: the tribunal's `holding`, `outcome` and `key_reasoning`, and the
+`source_case_id`, are never in a response (ADR 0013). Only the dev set is
+served; `held_out/` is scored once and not offered to a picker.
+
+### `GET /cases`
+
+```json
+[
+  {
+    "id": "icty_galic_terror",
+    "title": "Prosecutor v. Galić",
+    "court": "ICTY",
+    "year": 2003,
+    "question": "…",
+    "facts": "…",
+    "difficulty": "medium"
+  }
+]
+```
+
+An empty list when no case files are mounted, so the form shows no picker
+rather than failing. A file that does not parse is skipped and logged.
+
+### `GET /cases/{case_id}`
+
+One entry of the same shape. `404` if no such case.
+
+The directory read is `CASES_DIR` in `Settings` (`cases_dir`, default
+`/cases/dev`), which compose mounts read-only from `evaluation/cases/dev`.
+
+---
+
 ## Debate
 
 ### `POST /debate/stream`
@@ -43,7 +78,7 @@ Runs a debate and streams turn-level events. Returns `text/event-stream`.
   "question": "Does the strike constitute a war crime under Article 8(2)(b)(iv)?",
   "facts": "On 12 March, aircraft struck a facility…",
   "rounds": "auto",
-  "max_rounds": 3,
+  "max_rounds": 2,
   "enabled_attackers": ["attacker_doctrinal", "attacker_evidentiary"],
   "retrieval_enabled": true,
   "top_k": 8
@@ -55,7 +90,7 @@ Runs a debate and streams turn-level events. Returns `text/event-stream`.
 | `question` | string | required | The legal question |
 | `facts` | string | `""` | Factual predicate |
 | `rounds` | int \| `"auto"` | `"auto"` | `auto` lets the judge terminate early |
-| `max_rounds` | int 1–5 | `3` | Hard ceiling in every mode |
+| `max_rounds` | int 1–3 | `2` | Hard ceiling in every mode. 2 is the evaluated configuration |
 | `enabled_attackers` | Role[] | both | Empty = single-pass (ablation arms A/B) |
 | `retrieval_enabled` | bool | `true` | False = ungrounded (arm A) |
 | `top_k` | int 1–50 | `8` | Corpus spans retrieved |
@@ -65,13 +100,37 @@ Runs a debate and streams turn-level events. Returns `text/event-stream`.
 | Event | Payload | When |
 | --- | --- | --- |
 | `start` | `{"run_id": "run_a1b2c3d4e5f6"}` | Immediately |
+| `role_started` | `{"role": "presenter", "round": 1}` | A role begins generating |
 | `turn` | Full `Turn` object | Each role completes |
-| `verdict` | `Verdict` object | The judge rules (once per round) |
+| `verdict` | `Verdict` object | The judge rules — once per round, and only when the ruling changed |
 | `error` | `{"error": "..."}` | The run fails |
 | `done` | `{"run_id": "...", "status": "completed"}` | Stream ends |
 
 Turn-level, not token-level: a four-model debate runs for minutes, and turn
 boundaries are what the courtroom animates against.
+
+**`role_started` is how a client knows who is working.** A turn runs 40 to 90
+seconds and arrives whole, so most of a debate is spent waiting on a role that
+has produced nothing yet. The event comes from the graph's own task stream, so
+it reports the real execution order rather than a client's model of it:
+
+- **Both attackers are announced before either reports.** They fan out in
+  parallel, and the judge is a fan-in — so a client must not treat the first
+  attacker's turn as the judge starting.
+- **`retrieve` is announced as `retriever`** and `present` as `presenter`: the
+  graph names those two nodes for the work, and the event carries the role.
+- **It is advisory and may repeat.** Treat it as additive and idempotent; a
+  role stops being pending when its `turn` arrives, not on a second
+  announcement. A client that does not need it can ignore it entirely.
+- **An unknown role should be ignored, not displayed.** A node added to the
+  graph will announce itself before any UI has a place to put it.
+
+**A verdict does not mean the debate has ended.** The judge rules at the end of
+every round, so a multi-round run emits several, each superseding the last;
+`done` is what ends the stream. The verdict stands in graph state once written,
+so the server suppresses a repeat of an unchanged ruling — a client still sees
+one event per actual ruling, including a revision that leaves the conclusion
+alone and changes only the dissent.
 
 **Client note:** this is a POST, so `EventSource` cannot be used — it issues GETs
 only. Read the response body as a stream and parse frames manually; see
@@ -89,7 +148,9 @@ still be inspected.
 ### `GET /debate/runs?limit=50`
 
 Recent runs, newest first. Returns `RunMetadata[]` — metadata only, not full
-artifacts.
+artifacts. Each carries `corpus`, the citation index the run was scored
+against (`instruments`, `locators`, `content_hash`), or `null` for a run stored
+before it was recorded.
 
 ### `GET /debate/runs/{run_id}`
 
@@ -113,6 +174,12 @@ Print-ready HTML — self-contained, open and print to PDF.
 Authoritative definitions in `packages/council-core/src/council_core/models/`.
 The TypeScript mirror is `runtime/frontend/src/types/index.ts` and **must be
 kept in sync by hand**.
+
+### PublicCase
+
+`id`, `title`, `court`, `year`, `question`, `facts`, `difficulty` — the `GET /cases`
+shape (`council_core.models.case.PublicCase`). Deliberately has no ground-truth
+field.
 
 ### Role
 
@@ -140,7 +207,7 @@ kept in sync by hand**.
   "id": "turn_a1b2c3d4",
   "round_number": 1,
   "role": "attacker_doctrinal",
-  "model_id": "ollama/qwen3.5:14b",
+  "model_id": "ollama/qwen3.5:9b",
   "prompt_id": "attacker_doctrinal/challenge",
   "prompt_hash": "sha256…",
   "arguments": [],

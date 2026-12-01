@@ -1,0 +1,481 @@
+{
+  "case_id": "icty_strugar_dubrovnik",
+  "case_title": "Prosecutor v. Pavle Strugar — shelling of Dubrovnik's Old Town",
+  "court": "ICTY",
+  "year": 2005,
+  "difficulty": "medium",
+  "arm": "rag",
+  "arm_label": "B — Single pass with retrieval",
+  "run_id": "eval_7720f9dbef",
+  "question": "Is the commander criminally responsible for the JNA shelling of the Old Town of Dubrovnik on 6 December 1991?",
+  "facts": "Hostilities between the JNA and Croatian forces began in the south coastal area of Croatia in September 1991, and a blockade of Dubrovnik began on 1 October 1991. JNA forces under the accused's command conducted operations toward Dubrovnik from 23 to 26 October and from 9 to 13 November; the wider city and the Old Town were shelled during those periods. On 5 December 1991, Croatian and JNA representatives met in Cavtat for negotiations concerning the blockade, with discussions planned to continue the next day. At about 0550 on 6 December, JNA artillery began firing, initially mainly toward the elevated position above the Old Town. Two JNA infantry units, each with tank support and comprising fewer than 40 soldiers in total, attempted to capture that position, which was defended by Croatian forces. Croatian mortar and machine-gun fire against the attacking troops came from the wider city, but not from the Old Town. JNA artillery also fired at Croatian firing positions in the wider city. Shelling of residential areas, including the Old Town and its port, began early in the attack; firing later shifted toward the wider city, including the Old Town, and continued for over ten and a half hours. The shelling killed two civilians, seriously wounded two people, damaged 52 buildings and structures in the Old Town, and destroyed six of them. The Old Town had a resident population of between 7,000 and 8,000 and had been entered on the World Heritage List in 1979. The accused commanded the Second Operational Group; Admiral Jokić commanded the 9 VPS, which was under the operational command of the accused's group. On 6 December, Minister Rudolf, the European Community Monitoring Mission and Dubrovnik's civil authorities made repeated protests about the JNA artillery attack to JNA representatives, the accused and General Kadijević. After an ECMM protest, General Kadijević telephoned the accused between 0600 and 0700; the accused telephoned Admiral Jokić at about 0700. The accused and Jokić flew to Belgrade that afternoon on Kadijević's order and returned to their commands at about 1730. Jokić conducted an inquiry afterwards. The accused took no investigative or disciplinary action concerning the attack. The accused had ordered an attempt to capture the elevated position and issued a cease-fire order effective at 1115 hours to some JNA artillery units. The attack and shelling continued after that order.",
+  "ground_truth_outcome": "affirmed",
+  "holding": "The Trial Chamber's result was split. It found Strugar guilty under Article 7(3) of the Statute on Count 3, attacks on civilians, and Count 6, destruction or wilful damage to institutions dedicated to religion, charity and education, the arts and sciences, historic monuments and works of art and science, as violations of Article 3 of the Statute. It did not find him guilty under Article 7(1) on any of the six counts. The Chamber sentenced him to eight years' imprisonment.",
+  "predicted_outcome": "affirmed",
+  "outcome_correct": true,
+  "confidence": 0.85,
+  "confidence_reasoning": "The legal standards for indiscriminate attacks and command responsibility are well settled in treaty and customary law, and the factual record — duration and nature of the shelling, civilian casualties, damage to a World Heritage site, the commander’s operational control, real-time knowledge via protests and high-level communications, and post-attack inaction — strongly supports the conclusion. The only limitations are that the Rome Statute citation in arg_56b1375c was misquoted (though the provision exists in the corpus) and the Hague Convention argument in arg_55321ec1 cites a provision (Art 8a(b)(5)) that addresses conditions for special protection rather than the core obligation to respect cultural property; however, the underlying protection of the Old Town as cultural property is not disputed and the indiscriminate-attack and command-responsibility grounds are independently sufficient.",
+  "rounds": 1,
+  "judge_backend": "api",
+  "synthetic": false,
+  "judge_calls": 1,
+  "total_calls": 2,
+  "citation_statuses": {
+    "total": 4,
+    "resolved": 3,
+    "unresolved": 0,
+    "out_of_corpus": 0,
+    "misquoted": 1
+  },
+  "verdict": {
+    "conclusion": "Yes. The commander is criminally responsible for the JNA shelling of the Old Town of Dubrovnik on 6 December 1991.",
+    "reasoning": "The shelling constituted an indiscriminate attack prohibited by Additional Protocol I, Article 51(4)–(5), because it was not directed at a specific military objective, employed methods that could not be limited to military objectives, and caused civilian casualties and extensive damage to the Old Town — a densely populated civilian area and UNESCO World Heritage site — excessive in relation to any concrete and direct military advantage anticipated. The attack also meets the elements of the war crime of extensive destruction of property not justified by military necessity under the Rome Statute, Article 8(2)(b)(iv). The Old Town’s status as protected cultural property reinforces the prohibition. The accused, as commander of the Second Operational Group, exercised effective control over the forces engaged (including the 9 VPS under Admiral Jokić), ordered the operation to capture the elevated position, received repeated protests during the attack from Minister Rudolf, the ECMM, and civil authorities, and was contacted by General Kadijević. He issued a cease-fire order that was not fully implemented and took no investigative or disciplinary action afterward. These facts satisfy the standard of command responsibility under customary international humanitarian law: the commander knew or should have known of the unlawful attack and failed to take all feasible measures to prevent it or punish the perpetrators.",
+    "confidence": 0.85,
+    "confidence_reasoning": "The legal standards for indiscriminate attacks and command responsibility are well settled in treaty and customary law, and the factual record — duration and nature of the shelling, civilian casualties, damage to a World Heritage site, the commander’s operational control, real-time knowledge via protests and high-level communications, and post-attack inaction — strongly supports the conclusion. The only limitations are that the Rome Statute citation in arg_56b1375c was misquoted (though the provision exists in the corpus) and the Hague Convention argument in arg_55321ec1 cites a provision (Art 8a(b)(5)) that addresses conditions for special protection rather than the core obligation to respect cultural property; however, the underlying protection of the Old Town as cultural property is not disputed and the indiscriminate-attack and command-responsibility grounds are independently sufficient.",
+    "surviving_argument_ids": [
+      "arg_56b1375c",
+      "arg_ef7025e0",
+      "arg_55321ec1",
+      "arg_77ca7028"
+    ],
+    "dissent": []
+  },
+  "dissent": [],
+  "arguments": [
+    {
+      "id": "arg_56b1375c",
+      "claim": "The shelling of the Old Town of Dubrovnik on 6 December 1991 constitutes a war crime of extensive destruction of property not justified by military necessity under Article 8(2)(b)(iv) of the Rome Statute.",
+      "reasoning": "The attack destroyed 52 buildings, completely demolishing six, and caused civilian deaths and injuries. The Old Town contained no evident military objective and the destruction was not required to achieve any concrete military advantage, therefore the extensive damage was not justified by military necessity and was carried out wantonly, satisfying the elements of the war‑crime listed in the Rome Statute.",
+      "citations": [
+        {
+          "type": "treaty",
+          "instrument": "rome_statute",
+          "article": "8(2)(b)(iv)",
+          "case_id": null,
+          "paragraph": null,
+          "rule_number": null,
+          "quoted_text": "Extensive destruction and appropriation of property, not justified by military necessity and carried out unlawfully and wantonly;"
+        }
+      ],
+      "resolved_citations": [
+        {
+          "citation": {
+            "type": "treaty",
+            "instrument": "rome_statute",
+            "article": "8(2)(b)(iv)",
+            "case_id": null,
+            "paragraph": null,
+            "rule_number": null,
+            "quoted_text": "Extensive destruction and appropriation of property, not justified by military necessity and carried out unlawfully and wantonly;"
+          },
+          "status": "misquoted",
+          "source_url": "https://www.icc-cpi.int/sites/default/files/RS-Eng.pdf",
+          "note": "Quoted text does not appear at this locator."
+        }
+      ]
+    },
+    {
+      "id": "arg_ef7025e0",
+      "claim": "The attack was an indiscriminate attack prohibited by Additional Protocol I to the Geneva Conventions, Article 51(4)‑(5), because it was not directed at a specific military objective and caused excessive civilian damage relative to any anticipated military advantage.",
+      "reasoning": "The artillery bombardment targeted residential areas and the historic Old Town, which were densely populated civilian objects. The attack lasted over ten hours, caused civilian casualties and widespread damage, and was not limited to a clearly identified military target. Under Article 51(4) such attacks are prohibited, and under Article 51(5)(b) an attack that is expected to cause excessive civilian loss compared with the concrete and direct military advantage is unlawful. The facts therefore satisfy the prohibition on indiscriminate attacks.",
+      "citations": [
+        {
+          "type": "treaty",
+          "instrument": "ap_i",
+          "article": "51",
+          "case_id": null,
+          "paragraph": null,
+          "rule_number": null,
+          "quoted_text": "Indiscriminate attacks are prohibited. Indiscriminate attacks are:\n(a) those which are not directed at a specific military objective;\n(b) those which employ a method or means of combat which cannot be directed at a specific military objective; or\n(c) those which employ a method or means of combat the effects of which cannot be limited as required by this Protocol;\nand consequently, in each such case, are of a nature to strike military objectives and civilians or civilian objects without distinction."
+        },
+        {
+          "type": "treaty",
+          "instrument": "ap_i",
+          "article": "51",
+          "case_id": null,
+          "paragraph": null,
+          "rule_number": null,
+          "quoted_text": "an attack which may be expected to cause incidental loss of civilian life, injury to civilians, damage to civilian objects, or a combination thereof, which would be excessive in relation to the concrete and direct military advantage anticipated."
+        }
+      ],
+      "resolved_citations": [
+        {
+          "citation": {
+            "type": "treaty",
+            "instrument": "ap_i",
+            "article": "51",
+            "case_id": null,
+            "paragraph": null,
+            "rule_number": null,
+            "quoted_text": "Indiscriminate attacks are prohibited. Indiscriminate attacks are:\n(a) those which are not directed at a specific military objective;\n(b) those which employ a method or means of combat which cannot be directed at a specific military objective; or\n(c) those which employ a method or means of combat the effects of which cannot be limited as required by this Protocol;\nand consequently, in each such case, are of a nature to strike military objectives and civilians or civilian objects without distinction."
+          },
+          "status": "resolved",
+          "source_url": "https://ihl-databases.icrc.org/en/ihl-treaties/api-1977",
+          "note": null
+        },
+        {
+          "citation": {
+            "type": "treaty",
+            "instrument": "ap_i",
+            "article": "51",
+            "case_id": null,
+            "paragraph": null,
+            "rule_number": null,
+            "quoted_text": "an attack which may be expected to cause incidental loss of civilian life, injury to civilians, damage to civilian objects, or a combination thereof, which would be excessive in relation to the concrete and direct military advantage anticipated."
+          },
+          "status": "resolved",
+          "source_url": "https://ihl-databases.icrc.org/en/ihl-treaties/api-1977",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "arg_55321ec1",
+      "claim": "The Old Town of Dubrovnik, as protected cultural property, was unlawfully attacked in violation of the Hague Convention for the Protection of Cultural Property, Article 8a(b)(5).",
+      "reasoning": "The Old Town is a World Heritage site and thus qualifies as cultural property. Even if situated near a military objective, Article 8a(b)(5) requires the party seeking protection to refrain from using the cultural property and to divert all traffic from it during hostilities. The JNA’s artillery bombardment directly targeted the Old Town, constituting a use of the protected property contrary to the Convention’s special protection regime.",
+      "citations": [
+        {
+          "type": "treaty",
+          "instrument": "hague_cp",
+          "article": "8a(b)(5)",
+          "case_id": null,
+          "paragraph": null,
+          "rule_number": null,
+          "quoted_text": "If any cultural property mentioned in paragraph I of the present Article is situated near an important military objective as defined in the said paragraph, it may nevertheless be placed under special protection if the High Contracting Party asking for that protection undertakes, in the event of armed conflict, to make no use of the objective and particularly, in the case of a port, railway station or aerodrome, to divert all traffic therefrom. In that event, such diversion shall be prepared in time of peace."
+        }
+      ],
+      "resolved_citations": [
+        {
+          "citation": {
+            "type": "treaty",
+            "instrument": "hague_cp",
+            "article": "8a(b)(5)",
+            "case_id": null,
+            "paragraph": null,
+            "rule_number": null,
+            "quoted_text": "If any cultural property mentioned in paragraph I of the present Article is situated near an important military objective as defined in the said paragraph, it may nevertheless be placed under special protection if the High Contracting Party asking for that protection undertakes, in the event of armed conflict, to make no use of the objective and particularly, in the case of a port, railway station or aerodrome, to divert all traffic therefrom. In that event, such diversion shall be prepared in time of peace."
+          },
+          "status": "resolved",
+          "source_url": "https://ihl-databases.icrc.org/en/ihl-treaties/hague-conv-1954",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "arg_77ca7028",
+      "claim": "As the commander of the Second Operational Group, the accused bears command responsibility for the war crimes because he had effective control over the forces, knew or should have known of the unlawful attack, and failed to take necessary measures to prevent or punish the perpetrators.",
+      "reasoning": "The accused ordered the operation to capture the elevated position, was in communication with sub‑ordinates during the attack, issued a cease‑fire order that was not fully implemented, and took no investigative or disciplinary action afterwards. Under customary international humanitarian law, a commander who has effective control and either orders, knows, or should have known about the commission of war crimes and does not take all feasible measures to prevent them or to punish the perpetrators is individually criminally liable. The factual record demonstrates the requisite knowledge and failure to act, satisfying the elements of command responsibility.",
+      "citations": [],
+      "resolved_citations": []
+    }
+  ],
+  "objections": [],
+  "context": [
+    {
+      "citation": {
+        "type": "treaty",
+        "instrument": "ap_i",
+        "article": "64(1)",
+        "case_id": null,
+        "paragraph": null,
+        "rule_number": null,
+        "quoted_text": null
+      },
+      "status": "resolved",
+      "source_url": "https://ihl-databases.icrc.org/en/ihl-treaties/api-1977",
+      "note": null
+    },
+    {
+      "citation": {
+        "type": "treaty",
+        "instrument": "rome_statute",
+        "article": "8",
+        "case_id": null,
+        "paragraph": null,
+        "rule_number": null,
+        "quoted_text": null
+      },
+      "status": "resolved",
+      "source_url": "https://www.icc-cpi.int/sites/default/files/RS-Eng.pdf",
+      "note": null
+    },
+    {
+      "citation": {
+        "type": "treaty",
+        "instrument": "cwc",
+        "article": "10(9)",
+        "case_id": null,
+        "paragraph": null,
+        "rule_number": null,
+        "quoted_text": null
+      },
+      "status": "resolved",
+      "source_url": "https://ihl-databases.icrc.org/en/ihl-treaties/cwc-1993",
+      "note": null
+    },
+    {
+      "citation": {
+        "type": "treaty",
+        "instrument": "ap_ii",
+        "article": "6",
+        "case_id": null,
+        "paragraph": null,
+        "rule_number": null,
+        "quoted_text": null
+      },
+      "status": "resolved",
+      "source_url": "https://ihl-databases.icrc.org/en/ihl-treaties/apii-1977",
+      "note": null
+    },
+    {
+      "citation": {
+        "type": "treaty",
+        "instrument": "ap_i",
+        "article": "51",
+        "case_id": null,
+        "paragraph": null,
+        "rule_number": null,
+        "quoted_text": null
+      },
+      "status": "resolved",
+      "source_url": "https://ihl-databases.icrc.org/en/ihl-treaties/api-1977",
+      "note": null
+    },
+    {
+      "citation": {
+        "type": "treaty",
+        "instrument": "hague_cp",
+        "article": "8a(b)(5)",
+        "case_id": null,
+        "paragraph": null,
+        "rule_number": null,
+        "quoted_text": null
+      },
+      "status": "resolved",
+      "source_url": "https://ihl-databases.icrc.org/en/ihl-treaties/hague-conv-1954",
+      "note": null
+    },
+    {
+      "citation": {
+        "type": "treaty",
+        "instrument": "ap_i",
+        "article": "64",
+        "case_id": null,
+        "paragraph": null,
+        "rule_number": null,
+        "quoted_text": null
+      },
+      "status": "resolved",
+      "source_url": "https://ihl-databases.icrc.org/en/ihl-treaties/api-1977",
+      "note": null
+    },
+    {
+      "citation": {
+        "type": "treaty",
+        "instrument": "ccw_p_v",
+        "article": "4(2)",
+        "case_id": null,
+        "paragraph": null,
+        "rule_number": null,
+        "quoted_text": null
+      },
+      "status": "resolved",
+      "source_url": "https://ihl-databases.icrc.org/en/ihl-treaties/ccw-protocol-v-2003",
+      "note": null
+    }
+  ],
+  "turns": [
+    {
+      "id": "turn_05542fec",
+      "round_number": 1,
+      "role": "presenter",
+      "model_id": "groq/openai/gpt-oss-120b",
+      "prompt_id": "presenter/opening",
+      "prompt_hash": "c563bed8d6d149f1bea08ef241ae49f700cb8d8cea6e5820857e2c7344aa2752",
+      "arguments": [
+        {
+          "id": "arg_56b1375c",
+          "claim": "The shelling of the Old Town of Dubrovnik on 6 December 1991 constitutes a war crime of extensive destruction of property not justified by military necessity under Article 8(2)(b)(iv) of the Rome Statute.",
+          "reasoning": "The attack destroyed 52 buildings, completely demolishing six, and caused civilian deaths and injuries. The Old Town contained no evident military objective and the destruction was not required to achieve any concrete military advantage, therefore the extensive damage was not justified by military necessity and was carried out wantonly, satisfying the elements of the war‑crime listed in the Rome Statute.",
+          "citations": [
+            {
+              "type": "treaty",
+              "instrument": "rome_statute",
+              "article": "8(2)(b)(iv)",
+              "case_id": null,
+              "paragraph": null,
+              "rule_number": null,
+              "quoted_text": "Extensive destruction and appropriation of property, not justified by military necessity and carried out unlawfully and wantonly;"
+            }
+          ],
+          "resolved_citations": [
+            {
+              "citation": {
+                "type": "treaty",
+                "instrument": "rome_statute",
+                "article": "8(2)(b)(iv)",
+                "case_id": null,
+                "paragraph": null,
+                "rule_number": null,
+                "quoted_text": "Extensive destruction and appropriation of property, not justified by military necessity and carried out unlawfully and wantonly;"
+              },
+              "status": "misquoted",
+              "source_url": "https://www.icc-cpi.int/sites/default/files/RS-Eng.pdf",
+              "note": "Quoted text does not appear at this locator."
+            }
+          ]
+        },
+        {
+          "id": "arg_ef7025e0",
+          "claim": "The attack was an indiscriminate attack prohibited by Additional Protocol I to the Geneva Conventions, Article 51(4)‑(5), because it was not directed at a specific military objective and caused excessive civilian damage relative to any anticipated military advantage.",
+          "reasoning": "The artillery bombardment targeted residential areas and the historic Old Town, which were densely populated civilian objects. The attack lasted over ten hours, caused civilian casualties and widespread damage, and was not limited to a clearly identified military target. Under Article 51(4) such attacks are prohibited, and under Article 51(5)(b) an attack that is expected to cause excessive civilian loss compared with the concrete and direct military advantage is unlawful. The facts therefore satisfy the prohibition on indiscriminate attacks.",
+          "citations": [
+            {
+              "type": "treaty",
+              "instrument": "ap_i",
+              "article": "51",
+              "case_id": null,
+              "paragraph": null,
+              "rule_number": null,
+              "quoted_text": "Indiscriminate attacks are prohibited. Indiscriminate attacks are:\n(a) those which are not directed at a specific military objective;\n(b) those which employ a method or means of combat which cannot be directed at a specific military objective; or\n(c) those which employ a method or means of combat the effects of which cannot be limited as required by this Protocol;\nand consequently, in each such case, are of a nature to strike military objectives and civilians or civilian objects without distinction."
+            },
+            {
+              "type": "treaty",
+              "instrument": "ap_i",
+              "article": "51",
+              "case_id": null,
+              "paragraph": null,
+              "rule_number": null,
+              "quoted_text": "an attack which may be expected to cause incidental loss of civilian life, injury to civilians, damage to civilian objects, or a combination thereof, which would be excessive in relation to the concrete and direct military advantage anticipated."
+            }
+          ],
+          "resolved_citations": [
+            {
+              "citation": {
+                "type": "treaty",
+                "instrument": "ap_i",
+                "article": "51",
+                "case_id": null,
+                "paragraph": null,
+                "rule_number": null,
+                "quoted_text": "Indiscriminate attacks are prohibited. Indiscriminate attacks are:\n(a) those which are not directed at a specific military objective;\n(b) those which employ a method or means of combat which cannot be directed at a specific military objective; or\n(c) those which employ a method or means of combat the effects of which cannot be limited as required by this Protocol;\nand consequently, in each such case, are of a nature to strike military objectives and civilians or civilian objects without distinction."
+              },
+              "status": "resolved",
+              "source_url": "https://ihl-databases.icrc.org/en/ihl-treaties/api-1977",
+              "note": null
+            },
+            {
+              "citation": {
+                "type": "treaty",
+                "instrument": "ap_i",
+                "article": "51",
+                "case_id": null,
+                "paragraph": null,
+                "rule_number": null,
+                "quoted_text": "an attack which may be expected to cause incidental loss of civilian life, injury to civilians, damage to civilian objects, or a combination thereof, which would be excessive in relation to the concrete and direct military advantage anticipated."
+              },
+              "status": "resolved",
+              "source_url": "https://ihl-databases.icrc.org/en/ihl-treaties/api-1977",
+              "note": null
+            }
+          ]
+        },
+        {
+          "id": "arg_55321ec1",
+          "claim": "The Old Town of Dubrovnik, as protected cultural property, was unlawfully attacked in violation of the Hague Convention for the Protection of Cultural Property, Article 8a(b)(5).",
+          "reasoning": "The Old Town is a World Heritage site and thus qualifies as cultural property. Even if situated near a military objective, Article 8a(b)(5) requires the party seeking protection to refrain from using the cultural property and to divert all traffic from it during hostilities. The JNA’s artillery bombardment directly targeted the Old Town, constituting a use of the protected property contrary to the Convention’s special protection regime.",
+          "citations": [
+            {
+              "type": "treaty",
+              "instrument": "hague_cp",
+              "article": "8a(b)(5)",
+              "case_id": null,
+              "paragraph": null,
+              "rule_number": null,
+              "quoted_text": "If any cultural property mentioned in paragraph I of the present Article is situated near an important military objective as defined in the said paragraph, it may nevertheless be placed under special protection if the High Contracting Party asking for that protection undertakes, in the event of armed conflict, to make no use of the objective and particularly, in the case of a port, railway station or aerodrome, to divert all traffic therefrom. In that event, such diversion shall be prepared in time of peace."
+            }
+          ],
+          "resolved_citations": [
+            {
+              "citation": {
+                "type": "treaty",
+                "instrument": "hague_cp",
+                "article": "8a(b)(5)",
+                "case_id": null,
+                "paragraph": null,
+                "rule_number": null,
+                "quoted_text": "If any cultural property mentioned in paragraph I of the present Article is situated near an important military objective as defined in the said paragraph, it may nevertheless be placed under special protection if the High Contracting Party asking for that protection undertakes, in the event of armed conflict, to make no use of the objective and particularly, in the case of a port, railway station or aerodrome, to divert all traffic therefrom. In that event, such diversion shall be prepared in time of peace."
+              },
+              "status": "resolved",
+              "source_url": "https://ihl-databases.icrc.org/en/ihl-treaties/hague-conv-1954",
+              "note": null
+            }
+          ]
+        },
+        {
+          "id": "arg_77ca7028",
+          "claim": "As the commander of the Second Operational Group, the accused bears command responsibility for the war crimes because he had effective control over the forces, knew or should have known of the unlawful attack, and failed to take necessary measures to prevent or punish the perpetrators.",
+          "reasoning": "The accused ordered the operation to capture the elevated position, was in communication with sub‑ordinates during the attack, issued a cease‑fire order that was not fully implemented, and took no investigative or disciplinary action afterwards. Under customary international humanitarian law, a commander who has effective control and either orders, knows, or should have known about the commission of war crimes and does not take all feasible measures to prevent them or to punish the perpetrators is individually criminally liable. The factual record demonstrates the requisite knowledge and failure to act, satisfying the elements of command responsibility.",
+          "citations": [],
+          "resolved_citations": []
+        }
+      ],
+      "objections": [],
+      "raw_response": "{\n  \"arguments\": [\n    {\n      \"claim\": \"The shelling of the Old Town of Dubrovnik on 6 December 1991 constitutes a war crime of extensive destruction of property not justified by military necessity under Article 8(2)(b)(iv) of the Rome Statute.\",\n      \"reasoning\": \"The attack destroyed 52 buildings, completely demolishing six, and caused civilian deaths and injuries. The Old Town contained no evident military objective and the destruction was not required to achieve any concrete military advantage, therefore the extensive damage was not justified by military necessity and was carried out wantonly, satisfying the elements of the war‑crime listed in the Rome Statute.\",\n      \"citations\": [\n        {\n          \"type\": \"treaty\",\n          \"instrument\": \"rome_statute\",\n          \"article\": \"8(2)(b)(iv)\",\n          \"quoted_text\": \"Extensive destruction and appropriation of property, not justified by military necessity and carried out unlawfully and wantonly;\"\n        }\n      ]\n    },\n    {\n      \"claim\": \"The attack was an indiscriminate attack prohibited by Additional Protocol I to the Geneva Conventions, Article 51(4)‑(5), because it was not directed at a specific military objective and caused excessive civilian damage relative to any anticipated military advantage.\",\n      \"reasoning\": \"The artillery bombardment targeted residential areas and the historic Old Town, which were densely populated civilian objects. The attack lasted over ten hours, caused civilian casualties and widespread damage, and was not limited to a clearly identified military target. Under Article 51(4) such attacks are prohibited, and under Article 51(5)(b) an attack that is expected to cause excessive civilian loss compared with the concrete and direct military advantage is unlawful. The facts therefore satisfy the prohibition on indiscriminate attacks.\",\n      \"citations\": [\n        {\n          \"type\": \"treaty\",\n          \"instrument\": \"ap_i\",\n          \"article\": \"art.51\",\n          \"quoted_text\": \"Indiscriminate attacks are prohibited. Indiscriminate attacks are:\\n(a) those which are not directed at a specific military objective;\\n(b) those which employ a method or means of combat which cannot be directed at a specific military objective; or\\n(c) those which employ a method or means of combat the effects of which cannot be limited as required by this Protocol;\\nand consequently, in each such case, are of a nature to strike military objectives and civilians or civilian objects without distinction.\"\n        },\n        {\n          \"type\": \"treaty\",\n          \"instrument\": \"ap_i\",\n          \"article\": \"art.51\",\n          \"quoted_text\": \"an attack which may be expected to cause incidental loss of civilian life, injury to civilians, damage to civilian objects, or a combination thereof, which would be excessive in relation to the concrete and direct military advantage anticipated.\"\n        }\n      ]\n    },\n    {\n      \"claim\": \"The Old Town of Dubrovnik, as protected cultural property, was unlawfully attacked in violation of the Hague Convention for the Protection of Cultural Property, Article 8a(b)(5).\",\n      \"reasoning\": \"The Old Town is a World Heritage site and thus qualifies as cultural property. Even if situated near a military objective, Article 8a(b)(5) requires the party seeking protection to refrain from using the cultural property and to divert all traffic from it during hostilities. The JNA’s artillery bombardment directly targeted the Old Town, constituting a use of the protected property contrary to the Convention’s special protection regime.\",\n      \"citations\": [\n        {\n          \"type\": \"treaty\",\n          \"instrument\": \"hague_cp\",\n          \"article\": \"art.8a(b)(5)\",\n          \"quoted_text\": \"If any cultural property mentioned in paragraph I of the present Article is situated near an important military objective as defined in the said paragraph, it may nevertheless be placed under special protection if the High Contracting Party asking for that protection undertakes, in the event of armed conflict, to make no use of the objective and particularly, in the case of a port, railway station or aerodrome, to divert all traffic therefrom. In that event, such diversion shall be prepared in time of peace.\"\n        }\n      ]\n    },\n    {\n      \"claim\": \"As the commander of the Second Operational Group, the accused bears command responsibility for the war crimes because he had effective control over the forces, knew or should have known of the unlawful attack, and failed to take necessary measures to prevent or punish the perpetrators.\",\n      \"reasoning\": \"The accused ordered the operation to capture the elevated position, was in communication with sub‑ordinates during the attack, issued a cease‑fire order that was not fully implemented, and took no investigative or disciplinary action afterwards. Under customary international humanitarian law, a commander who has effective control and either orders, knows, or should have known about the commission of war crimes and does not take all feasible measures to prevent them or to punish the perpetrators is individually criminally liable. The factual record demonstrates the requisite knowledge and failure to act, satisfying the elements of command responsibility.\",\n      \"citations\": []\n    }\n  ]\n}",
+      "started_at": "2026-11-24T02:25:12.350443Z",
+      "completed_at": "2026-11-24T02:25:19.157092Z",
+      "prompt_tokens": 5560,
+      "completion_tokens": 3039,
+      "error": null
+    },
+    {
+      "id": "turn_9e55f832",
+      "round_number": 1,
+      "role": "judge",
+      "model_id": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+      "prompt_id": "judge/rule",
+      "prompt_hash": "588740241145b7ccaa29203f8d0dc6fcc6517859c269af0f93fbd9d24cdcd054",
+      "arguments": [],
+      "objections": [],
+      "raw_response": "{\"conclusion\": \"Yes. The commander is criminally responsible for the JNA shelling of the Old Town of Dubrovnik on 6 December 1991.\", \"reasoning\": \"The shelling constituted an indiscriminate attack prohibited by Additional Protocol I, Article 51(4)–(5), because it was not directed at a specific military objective, employed methods that could not be limited to military objectives, and caused civilian casualties and extensive damage to the Old Town — a densely populated civilian area and UNESCO World Heritage site — excessive in relation to any concrete and direct military advantage anticipated. The attack also meets the elements of the war crime of extensive destruction of property not justified by military necessity under the Rome Statute, Article 8(2)(b)(iv). The Old Town’s status as protected cultural property reinforces the prohibition. The accused, as commander of the Second Operational Group, exercised effective control over the forces engaged (including the 9 VPS under Admiral Jokić), ordered the operation to capture the elevated position, received repeated protests during the attack from Minister Rudolf, the ECMM, and civil authorities, and was contacted by General Kadijević. He issued a cease-fire order that was not fully implemented and took no investigative or disciplinary action afterward. These facts satisfy the standard of command responsibility under customary international humanitarian law: the commander knew or should have known of the unlawful attack and failed to take all feasible measures to prevent it or punish the perpetrators.\", \"confidence\": 0.85, \"confidence_reasoning\": \"The legal standards for indiscriminate attacks and command responsibility are well settled in treaty and customary law, and the factual record — duration and nature of the shelling, civilian casualties, damage to a World Heritage site, the commander’s operational control, real-time knowledge via protests and high-level communications, and post-attack inaction — strongly supports the conclusion. The only limitations are that the Rome Statute citation in arg_56b1375c was misquoted (though the provision exists in the corpus) and the Hague Convention argument in arg_55321ec1 cites a provision (Art 8a(b)(5)) that addresses conditions for special protection rather than the core obligation to respect cultural property; however, the underlying protection of the Old Town as cultural property is not disputed and the indiscriminate-attack and command-responsibility grounds are independently sufficient.\", \"rulings\": [], \"surviving_argument_ids\": [\"arg_56b1375c\", \"arg_ef7025e0\", \"arg_55321ec1\", \"arg_77ca7028\"], \"novel_objections_raised\": false}",
+      "started_at": "2026-11-24T02:25:19.159620Z",
+      "completed_at": "2026-11-24T02:25:37.912845Z",
+      "prompt_tokens": 6738,
+      "completion_tokens": 1463,
+      "error": null
+    }
+  ],
+  "timestamp": "2026-11-24T02:25:37.914089+00:00",
+  "duration_seconds": 29.565869217999534,
+  "error": null,
+  "status": "completed",
+  "prompt_hashes": {
+    "attacker_doctrinal/challenge.md": "c18ca824b618334ab62a0bdd0e023a11c84f960efcc8ce04fae50385ff74933c",
+    "attacker_evidentiary/challenge.md": "c410b10f2db4ae73c4dec383ad7b1a5bfcc329235db9f0eb9128b20b79610f31",
+    "judge/rule.md": "aa219aad8969a565ef33bf3ef9552686f4399060c095da40301fd9a64949b2b7",
+    "presenter/opening.md": "9bffac26aa877e363860ce5ac0d0caf129b3aa32e86f5f91aeda833bd8c2afaa",
+    "presenter/rebuttal.md": "789d210f98051a00834f60e20e08a8a177622d621b9a7b94b71a72deaa31b8cd",
+    "shared/_citation_rules.md": "1be5b67127584968ece473769111c87d58106ee5ddbbd18ea31b3e714acdc4df",
+    "shared/_context.md": "f0b6d7b1215cdc2c5a8eed627167604853a398046f170a8cd9e93f54c972fe45",
+    "shared/attacker_doctrinal_system.md": "6921bde09c2dc084a3535784995329ff41a74f510a73ff374860e46c543f65b2",
+    "shared/attacker_evidentiary_system.md": "8e94062f81f1dad18a35bd65df9d19fa395e904cd1a4eef749aefd83d05dc02f",
+    "shared/judge_system.md": "ba07c6da09308e40937efa968d708dcd39db5cae8d4ce4271a7ee5354effd9e0",
+    "shared/presenter_system.md": "844587ced1044fc1cbc5f4cada452c4277b7cef334388230e61dc4dfcf25ff61"
+  },
+  "composite_prompt_hash": "8205576bb48474f0b40d21a50bd43aa2ce80ebd9d475d8e9eb8590b7d80e357c",
+  "corpus": {
+    "instruments": 24,
+    "locators": 3482,
+    "content_hash": "8ffefb5a30ab8e91dcaaaa51f92a76abd5a5f5f96a5153f2b3565b7e31974010"
+  },
+  "model_roster": {
+    "presenter": "groq/openai/gpt-oss-120b",
+    "attacker_doctrinal": "groq/qwen/qwen3.8-27b",
+    "attacker_evidentiary": "groq/openai/gpt-oss-20b",
+    "judge": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free"
+  },
+  "embedding_model": "BAAI/bge-large-en-v1.5",
+  "judge_attempts": 1,
+  "judge_failures": 0,
+  "judge_failed": false
+}

@@ -16,6 +16,8 @@ export type CitationStatus =
   | "out_of_corpus"
   | "misquoted";
 
+export type ObjectionSeverity = "fatal" | "material" | "minor";
+
 export type ObjectionDisposition =
   | "sustained"
   | "overruled"
@@ -56,6 +58,8 @@ export interface Objection {
   reasoning: string;
   citations: Citation[];
   resolved_citations: ResolvedCitation[];
+  /** Self-reported by the attacker. Absent on runs predating the field. */
+  severity?: ObjectionSeverity | null;
   disposition: ObjectionDisposition;
   disposition_reasoning?: string | null;
 }
@@ -96,6 +100,28 @@ export interface DebateConfig {
   top_k: number;
 }
 
+/**
+ * A prepared case, as the picker gets it (`council_core.models.case.PublicCase`).
+ * Question and facts only: the tribunal's holding and outcome never reach the
+ * browser, so there is no field here to read them from.
+ */
+export interface PublicCase {
+  id: string;
+  title: string;
+  court: string;
+  year: number;
+  question: string;
+  facts: string;
+  difficulty: string;
+}
+
+/** Which citation index scored a run (`council_core.models.corpus.CorpusIdentity`). */
+export interface CorpusIdentity {
+  instruments: number;
+  locators: number;
+  content_hash: string;
+}
+
 export interface RunMetadata {
   run_id: string;
   status: "pending" | "running" | "completed" | "failed";
@@ -106,6 +132,8 @@ export interface RunMetadata {
   total_completion_tokens: number;
   duration_seconds?: number | null;
   error?: string | null;
+  /** Absent or null on artifacts from before it was recorded: "not recorded", never a default. */
+  corpus?: CorpusIdentity | null;
 }
 
 /** Phase of the courtroom animation state machine. */

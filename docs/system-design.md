@@ -2,7 +2,7 @@
 
 **Project:** Council of AI — adversarial multi-agent debate for international
 humanitarian law analysis
-**Version:** 0.1.0 · **Status:** Scaffold; corpus pipeline unimplemented
+**Version:** 0.1.0 · **Status:** Built and evaluated (scored run done, 2026-11-16; see §14)
 **Audience:** Engineers building on this system, and reviewers assessing it
 
 > This document is the system-design reference: requirements, constraints,
@@ -105,10 +105,10 @@ answer is contested, and what it had to survive.*
           ┌───────────────┬───────────┼───────────┬──────────────┐
           ▼               ▼           ▼           ▼              ▼
     ┌──────────┐   ┌───────────┐ ┌────────┐ ┌──────────┐  ┌───────────┐
-    │ Mistral  │   │  Google   │ │ Ollama │ │  Qdrant  │  │ ICRC/ICC/ │
-    │   API    │   │ AI Studio │ │ (local)│ │  (local) │  │ ICJ/ICTY  │
-    │presenter │   │   judge   │ │attacker│ │ retrieval│  │  sources  │
-    │free tier │   │ free tier │ │  ×2    │ │          │  │  (fetch)  │
+    │   Groq   │   │OpenRouter │ │ Ollama │ │  Qdrant  │  │ ICRC/ICC/ │
+    │   API    │   │    API    │ │(opt-in)│ │  (local) │  │ ICJ/ICTY  │
+    │presenter,│   │   judge   │ │any role│ │ retrieval│  │  sources  │
+    │attack ×2 │   │ free tier │ │ if set │ │          │  │  (fetch)  │
     └──────────┘   └───────────┘ └────────┘ └──────────┘  └───────────┘
        external        external     local       local        external
                                                              (offline)
@@ -151,7 +151,7 @@ believed only if its locator resolves against the index (§6).
                                     ▲
                                     │ writes collection + citation index
 ┌───────────────────────────────────┴─────────────────────────────┐
-│ PIPELINE (offline, run-to-completion)        [SCAFFOLD ONLY]    │
+│ PIPELINE (offline, run-to-completion)   BUILT; run per machine  │
 │   fetcher ──► data/cache/ ──► indexer ──► Qdrant + index.json   │
 └─────────────────────────────────────────────────────────────────┘
 
@@ -227,6 +227,7 @@ editing `build_graph()` and restarting the process.
 | --- | --- | --- | --- |
 | `run_id` | `str` | last-write | initial |
 | `config` | `DebateConfig` | last-write | initial |
+| `excluded_case_id` | `str \| None` | last-write | initial (evaluation harness) |
 | `context` | `list[ResolvedCitation]` | last-write | `retrieve` |
 | `current_round` | `int` | last-write | `present` |
 | `turns` | `list[Turn]` | **`operator.add`** | all nodes |
@@ -257,7 +258,7 @@ editing `build_graph()` and restarting the process.
 | Auto (`rounds: "auto"`) | judge sets `novel_objections_raised` | flag is `false` → `no_novel_objections` |
 | **Any mode** | — | `current_round >= max_rounds` |
 
-`max_rounds` defaults to 3, hard-capped at 5. **The ceiling is absolute in every
+`max_rounds` defaults to 2, the evaluated configuration, and is capped at 3. **The ceiling is absolute in every
 mode.** NFR-2 is covered directly by `test_workflow.py`, including a
 parametrised test asserting termination within 10 iterations for every valid
 configuration.
@@ -269,16 +270,16 @@ the LLM client, prompt rendering, turn bookkeeping, and citation grounding.
 
 | Role | Mandate | Model (default) | Temp | Output schema |
 | --- | --- | --- | --- | --- |
-| `presenter` | Build the position; rebut in later rounds | `mistral/magistral-medium-latest` | 0.4 | `{arguments: Argument[]}` |
-| `attacker_doctrinal` | Legal characterisation: tests, elements, interpretation | `ollama/qwen3.5:14b` | 0.7 | `{objections: Objection[]}` |
-| `attacker_evidentiary` | Factual predicate: sufficiency, mens rea, attribution | `ollama/gemma3:12b` | 0.7 | `{objections: Objection[]}` |
-| `judge` | Rule on every objection; calibrate confidence | `gemini/gemini-2.5-pro` | 0.2 | `{conclusion, reasoning, confidence, rulings[], …}` |
+| `presenter` | Build the position; rebut in later rounds | `groq/openai/gpt-oss-120b` | 0.4 | `{arguments: Argument[]}` |
+| `attacker_doctrinal` | Legal characterisation: tests, elements, interpretation | `groq/qwen/qwen3.8-27b` | 0.7 | `{objections: Objection[]}` |
+| `attacker_evidentiary` | Factual predicate: sufficiency, mens rea, attribution | `groq/openai/gpt-oss-20b` | 0.7 | `{objections: Objection[]}` |
+| `judge` | Rule on every objection; calibrate confidence | `openrouter/nvidia/nemotron-3-ultra-550b-a55b:free` | 0.2 | `{conclusion, reasoning, confidence, rulings[], …}` |
 
 **Capability allocation is deliberate.** Constructing a defensible argument is
 harder than attacking one, and the presenter sets the quality ceiling for the
 entire debate — an attacker can only test the case it is given. The judge must
 distinguish a sound objection from a merely plausible one. Those two roles run
-on frontier models; the attackers run locally and unmetered.
+on the largest models; the attackers run on smaller ones, all on free tiers.
 
 **Mandate separation is enforced in three places:** the system prompts state
 what each attacker must *leave to its counterpart*; `AttackerRole` is one class
@@ -354,7 +355,7 @@ model emits Citation {type, instrument, article|case_id+paragraph|rule_number}
 | `resolved` | Locator exists; corpus text attached | — |
 | `unresolved` | Instrument **is** indexed; locator absent | **Yes** |
 | `out_of_corpus` | Instrument never indexed | **No** — unverifiable ≠ invented |
-| `misquoted` | Locator resolves; quoted text absent from span | **Yes** |
+| `misquoted` | Locator resolves; quoted text absent from span | **No**: reported apart, as the misquote rate |
 
 > ### ⚠ Semantic invariant
 >
@@ -384,7 +385,7 @@ model emits Citation {type, instrument, article|case_id+paragraph|rule_number}
 | Property | Value |
 | --- | --- |
 | Vector store | Qdrant 1.12.4, collection `ihl_corpus` |
-| Embedding | BGE-M3 via **fastembed** (ONNX runtime, 66 MB) |
+| Embedding | `BAAI/bge-large-en-v1.5` via **fastembed** (ONNX runtime, 1024 dimensions) |
 | Default `top_k` | 8 (range 1–50) |
 | Return type | `ResolvedCitation` (status `resolved`) |
 
@@ -448,7 +449,7 @@ that died halfway remains inspectable.
 | Tier | Content | Location | Committed |
 | --- | --- | --- | --- |
 | 1 | Treaties, customary IHL, UN resolutions | `corpus/` | **Yes** — small, canonical, worth diffing |
-| 2 | Curated jurisprudence (~40–80 cases) | `data/cache/` | No |
+| 2 | Curated jurisprudence (8 judgments in `corpus/manifests/cases.json`; unfetched by decision, see ISSUES.md) | `data/cache/` | No |
 | 3 | Everything else | Not ingested | → `out_of_corpus` |
 
 Scope is defined by committed manifests; the fetcher never crawls (ADR 0007).
@@ -498,8 +499,12 @@ respect. Arm E sits beside D as a control, not on the ladder.
 | **A** `raw` | ✗ | 0 | 1 | Raw baseline |
 | **B** `rag` | ✓ | 0 | 1 | Contribution of grounding alone |
 | **C** `single_attacker` | ✓ | 1 (doctrinal) | 2 | Contribution of adversarial challenge |
-| **D** `full_council` | ✓ | 2 | 3 | Whether the second attacker earns its place |
+| **D** `full_council` | ✓ | 2 | 2 | Whether the second attacker earns its place |
 | **E** `self_consistency` | ✓ | 0, sampled *n*× | 1 | Whether D's gain is structural or merely more compute |
+
+C and D share a 2-round ceiling, so they differ only in the second attacker.
+It is also the app's default (`DebateConfig.max_rounds`), so the evaluation
+scores the debate the app runs. A third round can be chosen but is untested.
 
 Arm B exists so the council is not credited for gains produced by retrieval
 alone — without it, "beats a raw LLM" is an uninteresting claim.
@@ -512,9 +517,8 @@ consumes. D-vs-B inherits that weakness; D-vs-E does not. Its *n* is set so that
 total model calls match arm D on the same case, and the comparison is reported
 whichever way it falls.
 
-> **Status:** `arms.py` implements A–D. Arm E requires compute-matched sampling
-> and an aggregation rule over the samples; neither is written. Tracked in
-> [ISSUES.md](../ISSUES.md).
+> **Status:** `evaluation/harness/arms.py` implements all five arms. Arm E's
+> confidence is its judge's, not the samples' agreement (ADR 0011, amended).
 
 ### 9.2 Ground truth
 
@@ -534,9 +538,10 @@ which the harness excludes from retrieval so the answer cannot be read back.
 | **ECE** | `calibration.py` | Bucketed confidence–accuracy gap | ✓ |
 | **Overconfidence** | `calibration.py` | `mean_confidence − accuracy` | ✓ |
 | Citation validity | `citations.py` | Share resolving cleanly | ✓ |
-| **Fabrication rate** | `citations.py` | `(unresolved + misquoted) / total` | ✓ |
+| **Fabrication rate** | `citations.py` | `unresolved / (total − out_of_corpus)` | ✓ |
+| Misquote rate | `citations.py` | `misquoted / (total − out_of_corpus)`, reported apart | ✓ |
 | Attacker independence | `independence.py` | Jaccard + target overlap | ✓ |
-| Reasoning overlap | — | Did it anticipate the tribunal's grounds? | ✗ rubric/LLM-judge |
+| Reasoning overlap | `reasoning_overlap.py` | Did it rest on the tribunal's grounds? Hand-scored rubric | ✓ (scoring after #26) |
 
 **Calibration is the sharpest claim.** The argument is not principally that the
 council is right more often — it is that the council is *appropriately uncertain*
@@ -558,9 +563,11 @@ both angles. High Jaccard *combined with* high target overlap is the bad signal.
 
 ### 9.5 Statistical constraint
 
-With 40–80 cases, differences between arms C and D carry **wide confidence
-intervals**. `bootstrap_ci` is provided; a small gap with overlapping intervals
-is not a result. Overselling one would be a poor look on a project whose premise
+Even at the 40–80 cases an arm comparison needs, differences between arms C and
+D carry **wide confidence intervals**; the case set here is twenty (ADR 0012,
+amended), so they are wider still. `bootstrap_ci` is provided; a small gap with overlapping intervals
+is not a result. Below 10 completed cases the report prints no intervals at all,
+and compares the arms case by case (ADR 0012). Overselling one would be a poor look on a project whose premise
 is that overconfidence is dangerous.
 
 ---
@@ -589,21 +596,21 @@ is not retried — that is the caller's judgement.
 
 | Role | Backend | Allowance |
 | --- | --- | --- |
-| Presenter | Mistral API | ~1B tokens/month |
-| Judge | Google AI Studio | **100 requests/day** |
-| Attackers ×2 | Local Ollama | Unmetered |
+| Presenter | Groq API (free tier) | Per-minute rate limits |
+| Judge | OpenRouter (free tier) | **50 requests/day**, shared across every `:free` model on the account |
+| Attackers ×2 | Groq API (free tier) | Per-minute rate limits |
 | Embeddings | Local fastembed | Unmetered |
 
 The judge's daily cap is the binding constraint. `MAX_CONCURRENT_DEBATES`
 (default 2) bounds concurrency via semaphore — unbounded concurrency exhausts
 the quota and every in-flight run fails together.
 
-**Capacity implication:** a full ablation over 60 cases exceeds 100 judge calls
-and must span days, or run the judge locally for iteration and use the API model
-only for the final scored run. Which was used **changes the result** and must be
-recorded. Arm E does not change this materially — it aggregates several
-presenter samples but judges once per case, so its judge cost is close to arm
-B's.
+**Capacity implication:** one case through all five arms is up to 7 judge calls
+(A 1, B 1, C 2, D 2, E 1) before any repair or retry. The scored run is three
+cases (GitHub #21), 21 judge calls, which fits in one day's quota. Arm E judges
+once per case, so its judge cost is the same as arm B's. A judge run locally for
+iteration **changes the result**, so the judge backend is recorded with every
+report.
 
 ### 10.3 Streaming
 
@@ -626,7 +633,7 @@ also makes aborting a run clean.
 ### 10.4 Reproducibility
 
 `RunMetadata` captures: **resolved** model ids (if config said `ollama/qwen3.5`
-and Ollama served `qwen3.5:14b-q4`, the latter is recorded), temperatures, seed,
+and Ollama served `qwen3.5:9b-q4`, the latter is recorded), temperatures, seed,
 **prompt template hashes**, corpus version, and token totals.
 
 Prompt hashing is why templates live in `prompts/` and never inline in Python: a
@@ -673,6 +680,9 @@ These do not raise. They corrupt results quietly and are therefore listed in
 | 6 | Prompt inlined in Python | Untracked provenance | §10.4 |
 | 7 | Unbounded rounds | Quota drained in minutes | §5.3; tests |
 | 8 | Network in `make test` | Non-hermetic CI | `@pytest.mark.live` |
+| 9 | Arm E runs without a valid same-case Arm D result | Compute matching silently guessed | Refuse missing, unreadable or errored D result; harness tests |
+| 10 | Unreadable quota log treated as zero usage | Daily guard can be bypassed | Raise `QuotaLogReadError`; API-run test |
+| 11 | Corrupt result silently skipped during resume | Completed results can be lost or repeated | Warn and retry the case; resume test |
 
 ---
 
@@ -745,10 +755,12 @@ build, docker build, gitleaks, commitlint.
 
 ### 13.4 Workflow
 
-`main` ← `develop` ← `feature/*`. Conventional Commits enforced by hook and CI.
-Merges use `make merge-develop` / `make merge-main`, which pass `--no-verify` on
-the merge commit alone — two hooks necessarily fire on merges, and everything
-being merged has already passed both individually.
+`main` ← `develop` ← `feat/*` `fix/*` `chore/*` `docs/*`. Conventional Commits enforced by hook and CI.
+PRs into `develop` are squash-merged on GitHub, so the PR title is the commit
+on `develop` and must be a Conventional Commit. Releases to `main` use
+`make merge-main`, which keeps a merge commit and passes `--no-verify` on it
+alone — two hooks necessarily fire on merges, and everything being merged has
+already passed both individually.
 
 ---
 
@@ -758,31 +770,29 @@ being merged has already passed both individually.
 
 Domain models · citation resolver (+ tests) · LiteLLM gateway · prompt loader ·
 export renderers · all four roles · LangGraph orchestration (+ termination
-tests) · SSE streaming · run persistence · retrieval service · React courtroom
-and dissent log · evaluation arms and three metric modules · Docker stacks ·
-CI · documentation.
+tests) · SSE streaming · run persistence · retrieval service · React courtroom,
+dissent log, replay, theming and case picker · corpus fetcher and indexer (23
+treaties plus the 161 customary rules, 3,482 points) · index bundles shared
+between machines (ADR 0014) · evaluation harness, metrics, report and arms A–E,
+with frozen settings · Docker stacks · CI · documentation.
 
-### 14.2 Not implemented
+The scored run (GitHub #26) is done: all five arms on the three core cases and
+one stretch case, in `evaluation/reports/`. The extended tier has run too, so
+18 cases are scored; see `evaluation/reports/write-up-eighteen-cases.md`.
+
+### 14.2 Not implemented, or not done
 
 | Gap | Impact | Blocks |
 | --- | --- | --- |
-| **Corpus fetcher** | No corpus documents | Retrieval, citations, evaluation |
-| **Corpus indexer** | No Qdrant collection, no citation index | Same |
-| Evaluation runner | Arms and metrics exist; no driver | Results |
-| Case fixtures | 1 of a target 40–80 | Statistical validity |
-| Sprite artwork | Placeholder plinths | Cosmetic only |
-
-**Until the pipeline runs, retrieval returns nothing and every citation resolves
-as `out_of_corpus`.** This is stated in the README, `ISSUES.md`, `CLAUDE.md`, and
-`docs/corpus.md` rather than left to be discovered.
+| Judgments and UN resolutions unfetched (by decision) | Citations to them resolve `out_of_corpus` | Nothing; stated in results |
+| Reasoning overlap scored by hand (GitHub #27) | No reasoning-overlap figures yet | That column of the report |
+| No held-out case set | Nothing measures generalisation | Claims beyond the dev cases |
+| Sprite artwork | SVG figures instead (WONTFIX) | Cosmetic only |
 
 ### 14.3 Open decisions
 
-- **Judge model during development** — 100 req/day cannot absorb a full
-  evaluation; local judge for iteration vs. spread across days
-- **Reasoning-overlap scoring** — manual rubric vs. LLM-judge (introduces a model
-  into the measurement of models)
-- **Hosted demo target** — Cloudflare free tier supports ~30 runs/day
+- None open. Reasoning-overlap scoring was settled as a manual rubric
+  (GitHub #27; `docs/evaluation.md`, section 5).
 
 ---
 
@@ -790,12 +800,12 @@ as `out_of_corpus`.** This is stated in the README, `ISSUES.md`, `CLAUDE.md`, an
 
 | Variable | Read by | Default | Notes |
 | --- | --- | --- | --- |
-| `COUNCIL_PRESENTER_MODEL` | api | `mistral/magistral-medium-latest` | |
-| `COUNCIL_ATTACKER_DOCTRINAL_MODEL` | api | `ollama/qwen3.5:14b` | |
-| `COUNCIL_ATTACKER_EVIDENTIARY_MODEL` | api | `ollama/gemma3:12b` | |
-| `COUNCIL_JUDGE_MODEL` | api | `gemini/gemini-2.5-pro` | |
+| `COUNCIL_PRESENTER_MODEL` | api | `groq/openai/gpt-oss-120b` | |
+| `COUNCIL_ATTACKER_DOCTRINAL_MODEL` | api | `groq/qwen/qwen3.8-27b` | |
+| `COUNCIL_ATTACKER_EVIDENTIARY_MODEL` | api | `groq/openai/gpt-oss-20b` | |
+| `COUNCIL_JUDGE_MODEL` | api | `openrouter/nvidia/nemotron-3-ultra-550b-a55b:free` | |
 | `COUNCIL_OLLAMA_BASE_URL` | api | `http://host.docker.internal:11434` | Injected only for `ollama/` ids |
-| `EMBEDDING_MODEL` | api, indexer | `BAAI/bge-m3` | **Must match** |
+| `EMBEDDING_MODEL` | api, indexer | `BAAI/bge-large-en-v1.5` | **Must match** |
 | `QDRANT_URL` | api, indexer | `http://qdrant:6333` | `localhost` in pipeline |
 | `QDRANT_COLLECTION` | api, indexer | `ihl_corpus` | |
 | `MAX_CONCURRENT_DEBATES` | api | `2` | Quota guard |

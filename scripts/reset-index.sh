@@ -23,9 +23,19 @@ curl -fsS -X DELETE "$QDRANT_URL/collections/$COLLECTION" >/dev/null \
     && echo " ✓ collection dropped" \
     || echo " !  collection did not exist (or Qdrant is not running)"
 
-echo "==> Removing the citation index"
-rm -f "$REPO_ROOT/data/index/citation_index.json"
-echo " ✓ citation index removed"
+echo "==> Resetting the citation index"
+STUB="$REPO_ROOT/corpus/stub/citation_index.json"
+LIVE="$REPO_ROOT/data/index/citation_index.json"
+rm -f "$LIVE"
+# Leaving no index at all makes every citation resolve out_of_corpus, so drop
+# back to the placeholder. `make fetch` restores the real corpus.
+if [[ -f "$STUB" ]]; then
+    mkdir -p "$(dirname "$LIVE")"
+    cp "$STUB" "$LIVE"
+    echo " ✓ restored the placeholder index (run 'make fetch' for the real corpus)"
+else
+    echo " ✓ citation index removed"
+fi
 
 echo
 echo "Run 'make index' to rebuild."

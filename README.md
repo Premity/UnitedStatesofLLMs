@@ -30,22 +30,25 @@ settled the question is.
 
 Replace the single pass with an argument.
 
-Four models take four roles, drawn deliberately from **different model
-families** so the disagreement between them is genuine rather than one base
-model play-acting a dispute with itself:
+Four models take four roles, drawn from **three model families** so the
+disagreement between them is genuine rather than one base model play-acting a
+dispute with itself:
 
 | Role | What it does | Model | Where it runs |
 | --- | --- | --- | --- |
-| **Presenter** | Argues the position | Mistral Magistral | Mistral API (free tier) |
-| **Doctrinal attacker** | Challenges the *legal characterisation* | Qwen3.5 | Local, Ollama |
-| **Evidentiary attacker** | Challenges the *factual predicate* | Gemma 3 12B | Local, Ollama |
-| **Judge** | Rules on every objection, calibrates confidence | Gemini 2.5 Pro | Google AI Studio (free tier) |
+| **Presenter** | Argues the position | GPT-OSS 120B | Groq API (free tier) |
+| **Doctrinal attacker** | Challenges the *legal characterisation* | Qwen3.8 27B | Groq API (free tier) |
+| **Evidentiary attacker** | Challenges the *factual predicate* | GPT-OSS 20B | Groq API (free tier) |
+| **Judge** | Rules on every objection, calibrates confidence | Nemotron 3 Ultra | OpenRouter (free tier) |
+
+The presenter and the evidentiary attacker share the GPT-OSS family, a known
+compromise recorded in [ADR 0009](docs/adr/0009-presenter-on-groq.md).
 
 Capability is allocated by difficulty. Building a defensible legal argument is
 harder than attacking one, and the presenter sets the quality ceiling for the
 whole debate — an attacker can only test the case it is given. The judge has to
-tell a sound objection from a merely plausible one. Those two roles get frontier
-models; the attackers run locally and unmetered.
+tell a sound objection from a merely plausible one. Those two roles get the
+largest models; the attackers get smaller ones.
 
 The two attackers are separated by **mandate**, not capability. One challenges
 whether the law was applied correctly; the other challenges whether the facts
@@ -102,6 +105,10 @@ the last in exactly one respect. Arm E sits beside D as a control:
 | **D** | Full council (2 attackers) | Whether the second attacker earns its place |
 | **E** | One model sampled *n* times, *n* matched to D's call count | Whether D's gain is structural, or just more compute |
 
+C and D are evaluated at 2 rounds, so they differ only in the second attacker.
+That is also the app's default; a third round can be chosen in the app but was
+not evaluated.
+
 Arm E is the one that makes the central claim falsifiable. A debate spends
 several model calls per question, and the multi-agent debate literature has been
 criticised for not separating the benefit of the adversarial structure from the
@@ -118,56 +125,90 @@ Scored against adjudicated cases where a tribunal's holding is the ground truth:
 - **Citation validity** — what fraction of citations resolve? Fully automatic.
 - **Attacker independence** — do the two attackers actually raise different objections?
 
-With 40–80 cases the confidence intervals are wide, so the harness reports
-bootstrap intervals and we do not oversell small gaps.
+The scored evaluation is **three cases**, plus one stretch case
+([ADR 0012](docs/adr/0012-three-case-evaluation.md)). The case set has since
+grown to twenty, five of them fictional so no model can recall the outcome. That shows the method
+running end to end and what each arm did on each case. It cannot show a
+statistical difference between arms, and the
+[write-up](evaluation/reports/write-up.md) does not claim one.
 
 ---
 
 ## Quick start
 
-**Prerequisites:** Docker + Compose v2, [uv](https://docs.astral.sh/uv/), and
-[Ollama](https://ollama.com/download) (or use the containerised profile).
+**Prerequisites:** Docker + Compose v2 and [uv](https://docs.astral.sh/uv/).
 
 ```bash
 git clone <repo-url> && cd UnitedStatesofLLMs
 
 make setup            # env file, Python deps, git hooks
-# fill in MISTRAL_API_KEY and GEMINI_API_KEY in .env
+# fill in GROQ_API_KEY and OPENROUTER_API_KEY in .env
 
-ollama pull qwen3.5:14b
-ollama pull gemma3:12b
-
-make up               # start the stack
-make corpus           # fetch and index the corpus (first run only)
+make up               # start the stack (Qdrant, API, frontend)
+make import-index FILE=path/to/ihl-index-<hash>.tar   # the shared index, see below
+docker compose restart api                            # it reads the index at startup
+make doctor           # confirm the result
 ```
 
 Then open **http://localhost:3000**.
+
+**The index comes from a teammate**, as an index kit (`ihl-index-kit-<hash>.zip`)
+sent privately because it holds corpus text. Importing it gives your machine the
+same index as everyone else's, which the evaluation requires
+([ADR 0014](docs/adr/0014-shared-index-bundles.md)); `make index-status` prints
+the fingerprint to compare.
+
+**Or build it yourself** with `make fetch && make index-local`. The fetch takes
+about 30 seconds; **the index takes around 45 minutes**. It embeds 3,482 spans
+with a 1.2GB model, which on a 16GB machine is enough to get something
+OOM-killed, so it runs under a memory cap — the job dies rather than your
+editor. Raise it with `MEM_CAP=6G` if the job is what gets killed. Safe to
+interrupt and re-run: it overwrites rather than duplicating. Don't use a
+self-built index for evaluation runs.
+
+**After pulling changes, `make build` before `make up`** if dependencies or the
+frontend's build config changed: `make up` does not rebuild images, and only the
+frontend's `src/` is mounted live.
+
+`make doctor` is read-only and tells you what is set up, what is missing, and
+what to run next. Reach for it whenever something behaves oddly.
 
 Run `make help` for everything else.
 
 ### Project status
 
-**This is a scaffold under active construction.** The domain model, debate
-graph, roles, API and frontend are written; the corpus pipeline is not, and the
-system has not yet been run end to end against live models.
+**Built, and evaluated on a small case set.** The domain model, debate graph,
+roles, API, frontend and corpus pipeline are written and have run end to end
+against live models. The scored run is done: all five arms on the three core
+cases and one stretch case, written up in
+[evaluation/reports/write-up.md](evaluation/reports/write-up.md). The extended
+tier has run too, so 18 cases are scored, written up in
+[evaluation/reports/write-up-eighteen-cases.md](evaluation/reports/write-up-eighteen-cases.md).
+Left: reasoning overlap scored by hand (#27).
 
 | Area | State |
 | --- | --- |
 | Domain model, citation resolver | Written, tested |
-| Debate graph, roles, SSE, persistence | Written, tested — not yet run live |
-| Frontend | Written — not yet run against a real stream |
-| Evaluation metrics | Written, untested |
-| Evaluation harness runner | Not started |
-| Corpus fetcher and indexer | **Scaffold only** |
+| Debate graph, roles, SSE, persistence | Written, tested, run live |
+| Frontend courtroom, record, replay, theming | Written, tested, run against a live stream |
+| Corpus fetcher and indexer | Written, tested, run |
+| Evaluation metrics | Written, tested |
+| Evaluation harness runner and report | Written, tested; 18 of the 20 cases scored (2 stretch cases excluded, see the write-up) |
+| Arm E, the compute-matched control | Written, tested, run live; its confidence is now its judge's (ADR 0011, amended) |
 
-Until the pipeline lands, `make corpus` does nothing, retrieval returns nothing,
-and every citation resolves as `out_of_corpus`.
+The corpus is a **per-machine build artifact**: `data/cache/` and `data/index/`
+are gitignored, so the corpus travels as manifests and each machine resolves
+against whatever it last fetched. A fresh clone gets the 24-article placeholder
+`make setup` copies from `corpus/stub/`; importing the index kit, or
+`make corpus`, replaces it with the real one.
+
+A machine that has not fetched resolves most citations as `out_of_corpus` — the
+index being small, not a model inventing authority. `make doctor` reports what
+the local index actually holds.
 
 Building on this? Start with
-**[docs/planning/onboarding.md](docs/planning/onboarding.md)**, then pick up a
-task from the
-[implementation plan](docs/planning/implementation-plan.md). Open items are in
-[ISSUES.md](ISSUES.md).
+**[docs/planning/onboarding.md](docs/planning/onboarding.md)**. Open items are
+in [ISSUES.md](ISSUES.md) and the GitHub issues.
 
 ---
 
@@ -234,8 +275,8 @@ nobody downloads CUDA fifteen times. The three Python services still share a
 `council-base` image holding the pinned runtime, `uv` and `council-core`, built
 once and reused. ([ADR 0001](docs/adr/0001-no-torch-fastembed.md))
 
-**Every model behind one gateway.** LiteLLM means switching the attackers from
-local Ollama to Cloudflare Workers AI for a hosted demo is an env-var change,
+**Every model behind one gateway.** LiteLLM means moving a role between
+providers — Groq, OpenRouter, or a local Ollama model — is an env-var change,
 not a code change. ([ADR 0002](docs/adr/0002-litellm-model-gateway.md))
 
 ---
@@ -248,19 +289,20 @@ not a code change. ([ADR 0002](docs/adr/0002-litellm-model-gateway.md))
 | Document | What it covers |
 | --- | --- |
 | [docs/planning/onboarding.md](docs/planning/onboarding.md) | **Start here** — what works today, how to run it, how to pick up work |
-| [docs/planning/implementation-plan.md](docs/planning/implementation-plan.md) | The five tracks, every task, what blocks what |
-| [docs/planning/timeline.md](docs/planning/timeline.md) | Three-week schedule, the quota constraint, what gets cut |
-| [docs/planning/fixtures-guide.md](docs/planning/fixtures-guide.md) | How to write an evaluation case without leaking the holding |
+| [docs/planning/implementation-plan.md](docs/planning/implementation-plan.md) | How the build was planned: five tracks, every task (historical) |
+| [docs/planning/timeline.md](docs/planning/timeline.md) | The original three-week schedule and quota arithmetic (historical) |
+| [evaluation/cases/README.md](evaluation/cases/README.md) | How to write an evaluation case, real or fictional, without leaking the holding |
 | [docs/system-design.md](docs/system-design.md) | **Full system design** — requirements, components, data flow, failure modes |
 | [docs/architecture.md](docs/architecture.md) | Narrative walkthrough of the debate graph |
 | [docs/development.md](docs/development.md) | Every command, the dev loop, troubleshooting |
 | [docs/corpus.md](docs/corpus.md) | Corpus tiering, document shapes, chunking rules |
 | [docs/evaluation.md](docs/evaluation.md) | Ablation design, metrics, how to write a case |
+| [docs/runbook-evaluation.md](docs/runbook-evaluation.md) | Step by step: set up a machine, run cases, send results, build the report |
 | [docs/data-model.md](docs/data-model.md) | Every domain type and how they relate |
 | [docs/api-contract.md](docs/api-contract.md) | Endpoints, SSE event shapes |
 | [docs/adr/](docs/adr/) | Why the significant decisions went the way they did |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Branching, commit format, PR process |
-| [ISSUES.md](ISSUES.md) | What is not built yet |
+| [ISSUES.md](ISSUES.md) | What is left, and what went wrong on the way |
 
 ---
 

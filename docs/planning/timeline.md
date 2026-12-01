@@ -5,12 +5,19 @@ work — genuine slack, but it is not evenly usable.
 
 Tasks are in [implementation-plan.md](implementation-plan.md).
 
+> **Superseded on scope, 2026-11-14.** The scored run is three cases, with three
+> more as a stretch ([ADR 0012](../adr/0012-three-case-evaluation.md)), and the
+> judge quota is 50/day, not 100. The quota arithmetic below is corrected; the
+> day-by-day schedule is kept as the record of the original plan.
+
 ---
 
 ## The one hard constraint
 
-**The judge's free tier is 100 requests per day.** No amount of people changes
-this. It is wall-clock time, not effort.
+**The judge's free tier is 50 requests per day**, shared across the OpenRouter
+account; the harness caps itself at 40. More people don't change this; more
+OpenRouter accounts do, since each has its own limit (`scripts/eval_rotate.py`
+spreads a run across several). It is wall-clock time, not effort.
 
 The judge runs once per round, so judge calls per case:
 
@@ -19,18 +26,24 @@ The judge runs once per round, so judge calls per case:
 | A `raw` | 1 | 1 |
 | B `rag` | 1 | 1 |
 | C `single_attacker` | 2 | 2 |
-| D `full_council` | 3 | 3 |
+| D `full_council` | 2 | 2 |
 | E `self_consistency` | 1 | 1 |
-| | | **8 per case** |
+| | | **7 per case** |
 
-| Cases | Judge calls | Days at 100/day |
+C and D share a 2-round ceiling (ADR 0012, GitHub #23). The harness reserves
+three attempts per expected call before it starts, 21 for one case, so one
+case fits in a day per OpenRouter account.
+
+| Cases | Judge calls | Days |
 | --- | --- | --- |
-| 20 | 160 | 1.6 |
-| 40 | 320 | 3.2 |
-| **60** | **480** | **~5** |
+| **3 (core)** | **21** | **3** |
+| 6 (core + stretch) | 42 | 6 |
+| 60 (the original plan) | 420 | 60 |
 
-A 60-case scored run needs **five clear days**, and that assumes nothing fails
-midway. Budget seven.
+Days are for one account. Several accounts run cases in parallel, one each.
+
+The original plan assumed 100 requests/day and 60 cases; at 50/day that is a
+month, which is why the scope was cut.
 
 ### What follows
 
