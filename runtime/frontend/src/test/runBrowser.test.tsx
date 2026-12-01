@@ -122,4 +122,31 @@ describe("run browser", () => {
     expect(screen.queryByTestId("replay-provenance")).not.toBeInTheDocument();
     expect(screen.queryByText("Download Markdown")).not.toBeInTheDocument();
   });
+
+  it("steps through a run one turn per press when asked to", async () => {
+    mockFetch();
+    render(<RunBrowser />);
+
+    await userEvent.click(await screen.findByTestId("mode-step"));
+    await userEvent.click(await screen.findByTestId("cell-icty_gotovina_knin-full_council"));
+
+    // Nothing plays on its own in step mode.
+    const next = await screen.findByTestId("recording-step");
+    expect(useCourtStore.getState().turns).toHaveLength(0);
+
+    await userEvent.click(next);
+    expect(useCourtStore.getState().turns.map((t) => t.role)).toEqual(["presenter"]);
+    expect(useCourtStore.getState().recording?.arm_letter).toBe("D");
+
+    await userEvent.click(next);
+    expect(useCourtStore.getState().turns.map((t) => t.role)).toEqual([
+      "presenter",
+      "attacker_doctrinal",
+    ]);
+
+    // And the rest at once, from wherever the steps had got to.
+    await userEvent.click(screen.getByTestId("recording-skip"));
+    expect(useCourtStore.getState().phase).toBe("adjourned");
+    expect(useCourtStore.getState().turns).toHaveLength(8);
+  });
 });

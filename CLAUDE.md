@@ -157,7 +157,7 @@ tree, not prose. Everything they cannot check is on you.
 Audited 2026-11-09 against the tree, not against this file's previous claims;
 evaluation lines updated 2026-11-16; corpus and docs lines 2026-11-20.
 
-**Built and tested** (688 tests: 527 Python, 161 frontend): the domain model,
+**Built and tested** (689 tests: 527 Python, 162 frontend): the domain model,
 citation resolver, LLM gateway, prompts, LangGraph orchestrator, SSE, run
 persistence, the corpus fetcher, the indexer, the frontend courtroom,
 transcript, dissent log, replay and theming, the case picker, the

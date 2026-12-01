@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import { applyEvent, replayDebate, replayEvents } from "@/api/replay";
-import type { ReplayOptions, ReplaySink } from "@/api/replay";
+import { applyEvent, replayDebate, replayEvents as fixtureEvents } from "@/api/replay";
+import type { ReplayEvent, ReplayOptions, ReplaySink } from "@/api/replay";
 import {
   FLOURISH_MS,
   headlineObjection,
 } from "@/components/courtroom/ObjectionFlourish";
 import { useCourtStore } from "@/store/courtStore";
-import type { Turn } from "@/types";
+import type { RecordingInfo, Turn } from "@/types";
 
 /**
  * Events a step passes over rather than stopping on.
@@ -34,7 +34,17 @@ const PASSIVE_EVENTS = new Set<string | undefined>(["role_started", "done"]);
  * shared: keeping that hook free of any import reaching the fixture means the
  * production path cannot depend on it.
  */
-export function useReplay() {
+export function useReplay(source?: {
+  /** The events to play. Defaults to the bundled fixture. */
+  events: ReplayEvent[];
+  /**
+   * Set when the events are a recorded evaluation run, so the run is marked as
+   * real output played back rather than as the invented fixture.
+   */
+  recording?: RecordingInfo | null;
+}) {
+  const replayEvents = source?.events ?? fixtureEvents;
+  const recording = source?.recording ?? null;
   const abortRef = useRef<AbortController | null>(null);
   const [cursor, setCursor] = useState(0);
 
@@ -49,7 +59,10 @@ export function useReplay() {
   const makeSink = useCallback(
     ({ hold }: { hold: boolean }): ReplaySink => ({
       startRun: (runId: string, config?: { question: string; facts: string }) =>
-        startRun(runId, { replayed: true, ...config }),
+        startRun(
+          runId,
+          recording ? { recording, ...config } : { replayed: true, ...config },
+        ),
       roleStarted,
       setVerdict,
       setError,
@@ -64,7 +77,7 @@ export function useReplay() {
         }
       },
     }),
-    [addTurn, roleStarted, setError, setVerdict, showFlourish, startRun],
+    [addTurn, recording, roleStarted, setError, setVerdict, showFlourish, startRun],
   );
 
   const autoSink = useMemo(() => makeSink({ hold: false }), [makeSink]);
@@ -74,6 +87,10 @@ export function useReplay() {
     abortRef.current?.abort();
     abortRef.current = null;
   }, []);
+
+  // A different run starts from its beginning, not from where the last one
+  // was stepped to.
+  useEffect(() => setCursor(0), [replayEvents]);
 
   // Auto-play runs for about nine seconds. Without this, navigating away mid
   // debate leaves the loop writing turns into the store behind a courtroom
@@ -90,12 +107,16 @@ export function useReplay() {
       abortRef.current = controller;
 
       try {
-        await replayDebate(autoSink, { ...options, signal: controller.signal });
+        await replayDebate(autoSink, {
+          ...options,
+          events: replayEvents,
+          signal: controller.signal,
+        });
       } finally {
         abortRef.current = null;
       }
     },
-    [autoSink, reset, stop],
+    [autoSink, replayEvents, reset, stop],
   );
 
   /**
@@ -135,13 +156,29 @@ export function useReplay() {
     }
 
     setCursor(next);
-  }, [cursor, showFlourish, stepSink, stop]);
+  }, [cursor, replayEvents, showFlourish, stepSink, stop]);
 
   const restart = useCallback(() => {
     stop();
     reset();
     setCursor(0);
   }, [reset, stop]);
+
+  /**
+   * The whole run at once, for reading rather than watching. Replays from the
+   * start with no pauses and no flourish, so it gives the same record whether
+   * it interrupts auto-play, follows some steps, or comes first.
+   */
+  const finish = useCallback(() => {
+    stop();
+    reset();
+    showFlourish(null);
+    const quiet: ReplaySink = { ...stepSink, addTurn };
+    for (const event of replayEvents) {
+      if (!applyEvent(quiet, event)) break;
+    }
+    setCursor(replayEvents.length);
+  }, [addTurn, replayEvents, reset, showFlourish, stepSink, stop]);
 
   /** Events applied so far, and the total — for a "3 / 6" readout. */
   const progress = { applied: cursor, total: replayEvents.length };
@@ -158,13 +195,14 @@ export function useReplay() {
     if (event.event === "turn") return roleLabel((event.data as Turn).role);
     if (event.event === "verdict") return "the verdict";
     return null;
-  }, [cursor]);
+  }, [cursor, replayEvents]);
 
   return {
     start,
     stop,
     step,
     restart,
+    finish,
     progress,
     nextLabel,
     finished: cursor >= replayEvents.length,

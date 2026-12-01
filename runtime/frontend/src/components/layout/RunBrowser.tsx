@@ -1,12 +1,8 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { recorded } from "@/api/recorded";
 import type { RecordedCase, RecordedCell, RecordedIndex, Recording } from "@/api/recorded";
-import { applyEvent, replayDebate } from "@/api/replay";
-import type { ReplaySink } from "@/api/replay";
-import { FLOURISH_MS, headlineObjection } from "@/components/courtroom/ObjectionFlourish";
-import { useCourtStore } from "@/store/courtStore";
-import type { Turn } from "@/types";
+import { useReplay } from "@/hooks/useReplay";
 
 /**
  * The static site's stand-in for the question form.
@@ -39,11 +35,14 @@ export function RunBrowser() {
   const [loadError, setLoadError] = useState<string | null>(null);
   const [selected, setSelected] = useState<{ caseId: string; arm: string } | null>(null);
   const [current, setCurrent] = useState<Recording | null>(null);
-  const [playing, setPlaying] = useState(false);
-  const abortRef = useRef<AbortController | null>(null);
+  /** Play on its own, or advance one turn per press. */
+  const [mode, setMode] = useState<"play" | "step">("play");
+  /** Bumped to (re)start the chosen run once the hook holds its events. */
+  const [cue, setCue] = useState(0);
 
-  const { startRun, addTurn, roleStarted, setVerdict, setError, showFlourish, reset } =
-    useCourtStore();
+  const replay = useReplay(
+    current ? { events: current.events, recording: current.recording } : undefined,
+  );
 
   useEffect(() => {
     let cancelled = false;
@@ -60,85 +59,36 @@ export function RunBrowser() {
     };
   }, []);
 
-  // Navigating away mid-replay must not leave the loop writing into the store.
-  useEffect(() => () => abortRef.current?.abort(), []);
+  // Runs after the render that hands the hook the new events, so start and
+  // restart act on the chosen run rather than the previous one.
+  useEffect(() => {
+    if (!current || cue === 0) return;
+    if (mode === "play") void replay.start();
+    else replay.restart();
+    // Driven by the cue alone: re-running on every new hook callback would
+    // restart a run on each step.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cue]);
 
-  /** A sink that marks the run as a recording, so the record says what it is. */
-  const makeSink = useCallback(
-    (rec: Recording, { flourish }: { flourish: boolean }): ReplaySink => ({
-      startRun: (runId, config) =>
-        startRun(runId, { recording: rec.recording, ...config }),
-      roleStarted,
-      setVerdict,
-      setError,
-      addTurn: (turn: Turn) => {
-        addTurn(turn);
-        if (!flourish) return;
-        const headline = headlineObjection(turn.objections);
-        if (headline) {
-          showFlourish(headline);
-          window.setTimeout(() => showFlourish(null), FLOURISH_MS);
-        }
-      },
-    }),
-    [addTurn, roleStarted, setError, setVerdict, showFlourish, startRun],
-  );
-
-  const stop = useCallback(() => {
-    abortRef.current?.abort();
-    abortRef.current = null;
-    setPlaying(false);
+  const choose = useCallback(async (c: RecordedCase, arm: string) => {
+    const cell = c.runs[arm];
+    if (!cell?.path) return;
+    setSelected({ caseId: c.id, arm });
+    try {
+      const rec = await recorded.run(cell.path);
+      setCurrent(rec);
+      setCue((n) => n + 1);
+    } catch (e) {
+      setLoadError((e as Error).message);
+    }
   }, []);
 
-  const play = useCallback(
-    async (rec: Recording) => {
-      stop();
-      reset();
-      const controller = new AbortController();
-      abortRef.current = controller;
-      setPlaying(true);
-      try {
-        await replayDebate(makeSink(rec, { flourish: true }), {
-          events: rec.events,
-          signal: controller.signal,
-        });
-      } finally {
-        if (abortRef.current === controller) {
-          abortRef.current = null;
-          setPlaying(false);
-        }
-      }
-    },
-    [makeSink, reset, stop],
-  );
-
-  /** Show the whole run at once, for reading rather than watching. */
-  const skipToEnd = useCallback(() => {
-    if (!current) return;
-    stop();
-    reset();
-    showFlourish(null);
-    const sink = makeSink(current, { flourish: false });
-    for (const event of current.events) {
-      if (!applyEvent(sink, event)) break;
-    }
-  }, [current, makeSink, reset, showFlourish, stop]);
-
-  const choose = useCallback(
-    async (c: RecordedCase, arm: string) => {
-      const cell = c.runs[arm];
-      if (!cell?.path) return;
-      setSelected({ caseId: c.id, arm });
-      try {
-        const rec = await recorded.run(cell.path);
-        setCurrent(rec);
-        void play(rec);
-      } catch (e) {
-        setLoadError((e as Error).message);
-      }
-    },
-    [play],
-  );
+  /** Switching mode replays the current run from the start in that mode. */
+  const switchMode = (next: "play" | "step") => {
+    if (next === mode) return;
+    setMode(next);
+    if (current) setCue((n) => n + 1);
+  };
 
   const arms = index?.arms ?? [];
   const info = current?.recording;
@@ -230,34 +180,84 @@ export function RunBrowser() {
         </div>
       )}
 
-      {info && (
+      {index && (
         <div
           data-testid="recording-info"
           className="mt-4 flex flex-wrap items-center gap-3 border-t border-court-rail/60 pt-4 font-ui text-xs"
         >
           <span className="text-court-fg/80">
-            <span className="text-court-gold">
-              {info.arm_letter} · {info.arm_label}
-            </span>{" "}
-            on {info.case_title}
-            {recordedOn ? ` · recorded ${recordedOn}` : ""}
+            {info ? (
+              <>
+                <span className="text-court-gold">
+                  {info.arm_letter} · {info.arm_label}
+                </span>{" "}
+                on {info.case_title}
+                {recordedOn ? ` · recorded ${recordedOn}` : ""}
+              </>
+            ) : (
+              "Choose how to watch, then pick a run."
+            )}
           </span>
           <span className="flex-1" />
+          <div
+            role="group"
+            aria-label="Playback"
+            className="flex overflow-hidden rounded border border-court-rail"
+          >
+            {(["play", "step"] as const).map((m) => (
+              <button
+                key={m}
+                type="button"
+                data-testid={`mode-${m}`}
+                aria-pressed={mode === m}
+                onClick={() => switchMode(m)}
+                className={`px-3 py-1.5 transition ${
+                  mode === m
+                    ? "bg-court-gold text-court-on-gold"
+                    : "text-court-fg/70 hover:bg-court-rail/40"
+                }`}
+              >
+                {m === "play" ? "Play" : "Step through"}
+              </button>
+            ))}
+          </div>
+          {mode === "step" && (
+            <>
+              <button
+                type="button"
+                data-testid="recording-step"
+                onClick={replay.step}
+                disabled={!current || replay.finished}
+                className="rounded border border-court-gold/50 bg-court-gold/10 px-3 py-1.5 text-court-gold transition hover:bg-court-gold/20 disabled:opacity-40"
+              >
+                {replay.finished
+                  ? "Done"
+                  : replay.nextLabel
+                    ? `Next: ${replay.nextLabel}`
+                    : "Next step"}
+              </button>
+              <span className="tabular-nums text-court-fg/50">
+                {replay.progress.applied} / {replay.progress.total}
+              </span>
+            </>
+          )}
           <button
             type="button"
             data-testid="recording-skip"
-            onClick={skipToEnd}
-            className="rounded border border-court-gold/50 px-3 py-1.5 text-court-gold transition hover:bg-court-gold/15"
+            onClick={replay.finish}
+            disabled={!current}
+            className="rounded border border-court-gold/50 px-3 py-1.5 text-court-gold transition hover:bg-court-gold/15 disabled:opacity-40"
           >
-            {playing ? "Skip to the verdict" : "Show it all at once"}
+            Show it all at once
           </button>
           <button
             type="button"
             data-testid="recording-replay"
-            onClick={() => current && void play(current)}
-            className="rounded border border-court-rail px-3 py-1.5 text-court-fg/70 transition hover:bg-court-rail/40"
+            onClick={() => setCue((n) => n + 1)}
+            disabled={!current}
+            className="rounded border border-court-rail px-3 py-1.5 text-court-fg/70 transition hover:bg-court-rail/40 disabled:opacity-40"
           >
-            Replay from the start
+            Restart
           </button>
         </div>
       )}
