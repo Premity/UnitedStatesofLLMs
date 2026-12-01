@@ -227,6 +227,18 @@ HTML. That is the half you hand to someone else.
 
 Whimsy in the presentation, sobriety in the record.
 
+### The recorded runs, online
+
+Every scored evaluation run can be replayed in the browser, with no API keys and
+no models called: **https://premity.github.io/UnitedStatesofLLMs/**
+
+The site is the same frontend, built with a run browser in place of the
+question form: each of the 18 scored cases against each of the five arms, as in
+the evaluation report. Choosing a cell plays that run through the courtroom,
+transcript and dissent log, marked as a recorded run with the answer it was
+scored against. `make pages` builds it locally. The site lives on the `pages` branch, which is
+not merged into `develop`; the `Pages` workflow deploys it on every push there.
+
 ---
 
 ## How it is put together

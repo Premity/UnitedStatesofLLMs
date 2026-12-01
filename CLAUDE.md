@@ -24,6 +24,7 @@ make corpus        # fetch + index — SLOW, network + embedding (see below)
 make index-status  # this machine's index fingerprint; must match across machines
 make eval-settings # roster, prompts, embedding, index vs evaluation/frozen-settings.json
 make eval          # ablation harness — SLOW, consumes API quota
+make pages         # static site of the recorded runs, as deployed to GitHub Pages
 ```
 
 Single test: `uv run pytest packages/council-core/tests/test_citations.py::test_flags_a_fabricated_article_in_a_known_instrument -v`
@@ -156,11 +157,14 @@ tree, not prose. Everything they cannot check is on you.
 Audited 2026-11-09 against the tree, not against this file's previous claims;
 evaluation lines updated 2026-11-16; corpus and docs lines 2026-11-20.
 
-**Built and tested** (677 tests: 519 Python, 158 frontend): the domain model,
+**Built and tested** (688 tests: 527 Python, 161 frontend): the domain model,
 citation resolver, LLM gateway, prompts, LangGraph orchestrator, SSE, run
 persistence, the corpus fetcher, the indexer, the frontend courtroom,
-transcript, dissent log, replay and theming, the case picker, and the
-evaluation harness (runner, report, quota tracking, arms A–E).
+transcript, dissent log, replay and theming, the case picker, the
+evaluation harness (runner, report, quota tracking, arms A–E), and the static
+site of recorded runs (`evaluation/harness/pages.py`, the run browser,
+`.github/workflows/pages.yml`). These live on the `pages` branch only, which
+deploys on push and is not merged into `develop`.
 
 **The scored run is done** (#26, 2026-11-16): all five arms on the three core
 cases plus the stretch case Mrkšić (ADR 0012). The reports and the write-up are
