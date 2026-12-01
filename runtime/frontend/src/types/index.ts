@@ -137,6 +137,27 @@ export interface RunMetadata {
 }
 
 /** Phase of the courtroom animation state machine. */
+/**
+ * Where a replayed evaluation run came from: one arm on one case, as recorded
+ * by the harness. Written by `evaluation/harness/pages.py`.
+ */
+export interface RecordingInfo {
+  case_id: string;
+  case_title: string;
+  court: string | null;
+  year: number | null;
+  synthetic: boolean;
+  arm: string;
+  arm_letter: string;
+  arm_label: string;
+  truth: string;
+  holding: string | null;
+  predicted: string | null;
+  correct: boolean | null;
+  confidence: number | null;
+  recorded_at: string | null;
+}
+
 export type CourtPhase =
   | "idle"
   | "retrieving"

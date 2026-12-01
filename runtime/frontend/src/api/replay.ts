@@ -57,6 +57,8 @@ export interface ReplayOptions {
   signal?: AbortSignal;
   /** Injectable for tests, which run replay with no real waiting. */
   sleep?: (ms: number) => Promise<void>;
+  /** The events to play. Defaults to the bundled fixture. */
+  events?: ReplayEvent[];
 }
 
 const defaultSleep = (ms: number) =>
@@ -118,9 +120,9 @@ export async function replayDebate(
   sink: ReplaySink,
   options: ReplayOptions = {},
 ): Promise<void> {
-  const { signal, sleep = defaultSleep } = options;
+  const { signal, sleep = defaultSleep, events = replayEvents } = options;
 
-  for (const replayEvent of replayEvents) {
+  for (const replayEvent of events) {
     if (signal?.aborted) return;
 
     const pause = delayFor(replayEvent.event, options);

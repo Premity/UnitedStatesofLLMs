@@ -14,7 +14,7 @@ import { Confidence } from "@/components/dissent/Confidence";
  * system, so it gets the most room.
  */
 export function DissentLog() {
-  const { verdict, runId, turns, replayed, question, facts } = useCourtStore();
+  const { verdict, runId, turns, replayed, recording, question, facts } = useCourtStore();
 
   if (!verdict) {
     return (
@@ -68,7 +68,30 @@ export function DissentLog() {
           </p>
         )}
 
-        {runId && (
+        {/* A recorded evaluation run is real output, so it says so, and sets
+            the answer it gave beside the one it was scored against. */}
+        {recording && (
+          <p
+            data-testid="recording-provenance"
+            className="mt-3 rounded border border-record-rule bg-record-rule/30 px-3 py-2 font-ui text-xs text-record-ink"
+          >
+            Recorded evaluation run, replayed: arm {recording.arm_letter} (
+            {recording.arm_label})
+            {recording.recorded_at ? `, ${recording.recorded_at.slice(0, 10)}` : ""}.
+            Answer given: {recording.predicted ?? "none"}; scored against:{" "}
+            {recording.truth}
+            {recording.correct == null ? "." : recording.correct ? " (correct)." : " (wrong)."}
+            {recording.holding && (
+              <span className="mt-1 block text-record-margin">
+                {recording.synthetic ? "Authored answer: " : "Holding: "}
+                {recording.holding}
+              </span>
+            )}
+          </p>
+        )}
+
+        {/* The static site has no API to export from. */}
+        {runId && !recording && (
           <div className="mt-4 flex gap-2">
             <a
               href={api.exportMarkdownUrl(runId)}

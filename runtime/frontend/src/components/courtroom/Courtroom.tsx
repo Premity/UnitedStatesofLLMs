@@ -77,6 +77,7 @@ export function Courtroom() {
     verdict,
     turns,
     replayed,
+    recording,
     pendingRoles,
     pendingSince,
   } = useCourtStore();
@@ -256,10 +257,14 @@ export function Courtroom() {
                 spends most of its time waiting, and "presenting" while the
                 attackers generate names the wrong bench. */}
             {waitingOn ?? PHASE_CAPTION[phase] ?? phase}
-            {replayed && (
+            {(replayed || recording) && (
               <span
                 data-testid="replay-marker"
-                title="A recorded fixture. No models were called."
+                title={
+                  recording
+                    ? "A recorded evaluation run, played back. No models are being called."
+                    : "A recorded fixture. No models were called."
+                }
                 className="rounded border border-court-gold/40 px-1.5 py-0.5 text-[10px] tracking-wider text-court-gold/70"
               >
                 Recorded

@@ -1,6 +1,8 @@
 import { Courtroom } from "@/components/courtroom/Courtroom";
 import { DissentPanel } from "@/components/dissent/DissentPanel";
+import { isStaticSite } from "@/api/recorded";
 import { QuestionForm } from "@/components/layout/QuestionForm";
+import { RunBrowser } from "@/components/layout/RunBrowser";
 import { ThemeSwitcher } from "@/components/layout/ThemeSwitcher";
 import { Transcript } from "@/components/layout/Transcript";
 import { useCourtStore } from "@/store/courtStore";
@@ -46,7 +48,9 @@ export default function App() {
           figures standing at it. The scene's geometry must not depend on
           whether a panel elsewhere is open, so the split happens below it. */}
       <main className="mx-auto max-w-[1600px] space-y-6 p-6">
-        <QuestionForm />
+        {/* The static site has no API to put a question to, so it offers the
+            recorded runs instead. */}
+        {isStaticSite() ? <RunBrowser /> : <QuestionForm />}
         <Courtroom />
 
         {/* The record gives its column back when it is put away, so the

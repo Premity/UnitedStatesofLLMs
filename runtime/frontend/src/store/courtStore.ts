@@ -1,6 +1,6 @@
 import { create } from "zustand";
 
-import type { CourtPhase, Objection, Role, Turn, Verdict } from "@/types";
+import type { CourtPhase, Objection, RecordingInfo, Role, Turn, Verdict } from "@/types";
 
 /**
  * Single source of truth for the courtroom.
@@ -23,6 +23,13 @@ interface CourtState {
    * started it — the courtroom and the record can both read it.
    */
   replayed: boolean;
+
+  /**
+   * Set when the run is a recorded evaluation run replayed on the static
+   * site: real model output, played back. Distinct from `replayed`, which
+   * marks the invented fixture and says no models were consulted.
+   */
+  recording: RecordingInfo | null;
 
   /**
    * What was put to the council.
@@ -61,7 +68,12 @@ interface CourtState {
 
   startRun: (
     runId: string,
-    options?: { replayed?: boolean; question?: string; facts?: string },
+    options?: {
+      replayed?: boolean;
+      recording?: RecordingInfo | null;
+      question?: string;
+      facts?: string;
+    },
   ) => void;
   setPhase: (phase: CourtPhase) => void;
   roleStarted: (role: Role) => void;
@@ -79,6 +91,7 @@ const initial = {
   pendingSince: null as number | null,
   round: 0,
   replayed: false,
+  recording: null as RecordingInfo | null,
   question: null,
   facts: null,
   turns: [],
@@ -143,6 +156,7 @@ export const useCourtStore = create<CourtState>((set) => ({
       pendingRoles: [] as Role[],
       pendingSince: null,
       replayed: options?.replayed ?? false,
+      recording: options?.recording ?? null,
       question: options?.question ?? null,
       facts: options?.facts ?? null,
     }),
