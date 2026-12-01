@@ -30,9 +30,9 @@ settled the question is.
 
 Replace the single pass with an argument.
 
-Four models take four roles, drawn deliberately from **different model
-families** so the disagreement between them is genuine rather than one base
-model play-acting a dispute with itself:
+Four models take four roles, drawn from **three model families** so the
+disagreement between them is genuine rather than one base model play-acting a
+dispute with itself:
 
 | Role | What it does | Model | Where it runs |
 | --- | --- | --- | --- |
@@ -181,8 +181,10 @@ Run `make help` for everything else.
 roles, API, frontend and corpus pipeline are written and have run end to end
 against live models. The scored run is done: all five arms on the three core
 cases and one stretch case, written up in
-[evaluation/reports/write-up.md](evaluation/reports/write-up.md). Left: reasoning
-overlap scored by hand (#27), and the twenty-case `extended` tier, not yet run.
+[evaluation/reports/write-up.md](evaluation/reports/write-up.md). The extended
+tier has run too, so 18 cases are scored, written up in
+[evaluation/reports/write-up-eighteen-cases.md](evaluation/reports/write-up-eighteen-cases.md).
+Left: reasoning overlap scored by hand (#27).
 
 | Area | State |
 | --- | --- |
@@ -191,7 +193,7 @@ overlap scored by hand (#27), and the twenty-case `extended` tier, not yet run.
 | Frontend courtroom, record, replay, theming | Written, tested, run against a live stream |
 | Corpus fetcher and indexer | Written, tested, run |
 | Evaluation metrics | Written, tested |
-| Evaluation harness runner and report | Written, tested; the scored run done on 4 of the 20 cases |
+| Evaluation harness runner and report | Written, tested; 18 of the 20 cases scored (2 stretch cases excluded, see the write-up) |
 | Arm E, the compute-matched control | Written, tested, run live; its confidence is now its judge's (ADR 0011, amended) |
 
 The corpus is a **per-machine build artifact**: `data/cache/` and `data/index/`

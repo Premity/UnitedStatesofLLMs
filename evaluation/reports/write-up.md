@@ -6,6 +6,10 @@ Scored run of 2026-11-16 (GitHub #26). The numbers are in
 adds the one stretch case run. The result files behind both are in
 [`evaluation/results/scored-run/`](../results/scored-run/).
 
+The extended tier has since run, and 18 cases are scored; that run is written
+up in [write-up-eighteen-cases.md](write-up-eighteen-cases.md). This file
+covers the scored run only.
+
 **This is a demonstration, not a statistical result.** Three cases, all seen
 while the prompts were tuned, support no claim that one arm beats another. The
 report prints no confidence intervals below 10 cases, and this write-up reads

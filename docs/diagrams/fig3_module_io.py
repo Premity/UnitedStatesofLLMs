@@ -17,7 +17,7 @@ ROWS = [
         "Retriever",
         "runtime/api",
         ["question + facts", "top_k (1–50)"],
-        ["embed query (BGE-M3, ONNX)", "cosine search over ihl_corpus"],
+        ["embed query (bge-large-en-v1.5, ONNX)", "cosine search over ihl_corpus"],
         ["ranked passages", "each with a locator"],
         "Query embedding model must match the indexer's",
     ),

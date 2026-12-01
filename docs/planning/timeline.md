@@ -15,8 +15,9 @@ Tasks are in [implementation-plan.md](implementation-plan.md).
 ## The one hard constraint
 
 **The judge's free tier is 50 requests per day**, shared across the OpenRouter
-account; the harness caps itself at 40. No amount of people changes this. It is
-wall-clock time, not effort.
+account; the harness caps itself at 40. More people don't change this; more
+OpenRouter accounts do, since each has its own limit (`scripts/eval_rotate.py`
+spreads a run across several). It is wall-clock time, not effort.
 
 The judge runs once per round, so judge calls per case:
 
@@ -25,18 +26,21 @@ The judge runs once per round, so judge calls per case:
 | A `raw` | 1 | 1 |
 | B `rag` | 1 | 1 |
 | C `single_attacker` | 2 | 2 |
-| D `full_council` | 3 | 3 |
+| D `full_council` | 2 | 2 |
 | E `self_consistency` | 1 | 1 |
-| | | **8 per case** |
+| | | **7 per case** |
 
-The harness reserves three attempts per expected call before it starts, 24 for
-one case, so about two cases fit in a day.
+C and D share a 2-round ceiling (ADR 0012, GitHub #23). The harness reserves
+three attempts per expected call before it starts, 21 for one case, so one
+case fits in a day per OpenRouter account.
 
 | Cases | Judge calls | Days |
 | --- | --- | --- |
-| **3 (core)** | **24** | **2** |
-| 6 (core + stretch) | 48 | 3–4 |
-| 60 (the original plan) | 480 | ~30 |
+| **3 (core)** | **21** | **3** |
+| 6 (core + stretch) | 42 | 6 |
+| 60 (the original plan) | 420 | 60 |
+
+Days are for one account. Several accounts run cases in parallel, one each.
 
 The original plan assumed 100 requests/day and 60 cases; at 50/day that is a
 month, which is why the scope was cut.

@@ -1,0 +1,1197 @@
+{
+  "case_id": "icty_martic_zagreb",
+  "case_title": "Prosecutor v. Milan Martić — shelling of Zagreb",
+  "court": "ICTY",
+  "year": 2007,
+  "difficulty": "medium",
+  "arm": "single_attacker",
+  "arm_label": "C — One attacker",
+  "run_id": "eval_ab49e321be",
+  "question": "Did the shelling of Zagreb on 2 and 3 May 1995 constitute attacks on civilians in violation of the laws or customs of war?",
+  "facts": "In the early morning of 1 May 1995, Croatian armed forces launched Operation Flash in Western Slavonia in the RSK. Negotiations took place during the operation, and agreements were reached on 3 May. The operation ended around 4 May, after which a large part of the Serb population fled Western Slavonia. At 1:00 p.m. on 1 May, Milan Celeketic ordered artillery fire on Sisak near Zagreb in the accused's presence. The same day, an M-87 Orkan unit was moved from the Knin area to Vojnic, about 50 kilometres south of Zagreb. On the morning of 2 May, without warning, Orkan rockets struck Zagreb's main square, shopping streets, a school, Pleso near the airport, and the airport; five civilians were killed and at least 160 people were severely injured. At midday on 3 May, Orkan rockets struck the Croatian National Theatre at Marshal Tito Square, a children's hospital, and another square; two people were killed and 54 injured. The M-87 Orkan launched non-guided rockets. The primary use of the M-87 Orkan is to target soldiers and armoured vehicles. Each rocket used in the attacks contained a cluster warhead with 288 bomblets; each bomblet released 420 steel pellets on impact, with a lethal range of 10 metres. At a range of 50 kilometres the system had a targeting error of one kilometre in any direction. The rockets were fired from the Vojnic area near Slavsko Polje, at the extreme of the weapon's range. The Defence identified the Ministry of the Interior, the Ministry of Defence, Zagreb airport, and the Presidential Palace as military targets in Zagreb. The Defence also argued that the attacks were reprisals for Croatian forces' conduct during Operation Flash.",
+  "ground_truth_outcome": "affirmed",
+  "holding": "In its Trial Judgment of 12 June 2007, the ICTY Trial Chamber found Milan Martić guilty under Article 7(1) of the Statute on Zagreb-related Counts 15 (murder, a crime against humanity), 17 (inhumane acts, a crime against humanity), and 19 (attacks on civilians, a violation of the laws or customs of war). It found him not guilty on Count 2, extermination. It found the elements of murder and cruel treatment under Counts 16 and 18 established, but treated those crimes as absorbed by Count 19 and entered no separate convictions on them. The Chamber imposed a single sentence of 35 years' imprisonment for the convictions in the judgment; it was not a sentence only for the Zagreb shelling.",
+  "predicted_outcome": "affirmed",
+  "outcome_correct": true,
+  "confidence": 0.88,
+  "confidence_reasoning": "The factual record is detailed and uncontested: the weapon, its range, its error, its munitions, the locations struck, and the casualties. The legal standards (distinction, proportionality, prohibition on indiscriminate attacks) are settled treaty and customary law. The only genuine contest was the reprisal characterization, which the objections correctly undermined. The remaining violations are clear on the facts and law.",
+  "rounds": 2,
+  "judge_backend": "api",
+  "synthetic": false,
+  "judge_calls": 2,
+  "total_calls": 6,
+  "citation_statuses": {
+    "total": 15,
+    "resolved": 15,
+    "unresolved": 0,
+    "out_of_corpus": 0,
+    "misquoted": 0
+  },
+  "verdict": {
+    "conclusion": "Yes. The shelling of Zagreb on 2–3 May 1995 constituted attacks on civilians in violation of the laws and customs of war. The attacks were indiscriminate, directed at civilian objects, and disproportionate.",
+    "reasoning": "The sustained objections narrow but do not defeat the case. Objection obj_a9fcec5f correctly notes that a 1 km targeting error alone does not establish that the M-87 Orkan is inherently incapable of being directed at a specific military objective under Article 51(4)(b) of AP I; however, the weapon's use at extreme range with cluster munitions dispersing 288 bomblets each over a wide area in a densely populated city centre renders the attack indiscriminate under Article 51(4)(a) (treating a city as a single military objective) and Article 51(4)(c) (effects cannot be limited as required). Objections obj_39a4c504 and obj_d0bf76c8 properly challenge the reprisal argument (arg_c9075d21) on factual and definitional grounds, so that ground is set aside. The surviving arguments — arg_74b7fb89/arg_ff1b37d8 (attacks on civilian objects: main square, shopping streets, school, theatre, children's hospital) under Article 51(2) AP I and Article 8(2)(b)(ii) Rome Statute, and arg_b07fe346/arg_9ce3fc59 (disproportionate attacks) under Article 51(5)(b) AP I and Article 8(2)(b)(iv) Rome Statute — are fully supported by the facts. The civilian harm (7 killed, >210 injured) was clearly excessive relative to any concrete and direct military advantage from striking the identified targets (ministries, airport, presidential palace) with a weapon system known to have a 1 km circular error probable at 50 km range firing cluster munitions.",
+    "confidence": 0.88,
+    "confidence_reasoning": "The factual record is detailed and uncontested: the weapon, its range, its error, its munitions, the locations struck, and the casualties. The legal standards (distinction, proportionality, prohibition on indiscriminate attacks) are settled treaty and customary law. The only genuine contest was the reprisal characterization, which the objections correctly undermined. The remaining violations are clear on the facts and law.",
+    "surviving_argument_ids": [
+      "arg_74b7fb89",
+      "arg_ff1b37d8",
+      "arg_b07fe346",
+      "arg_9ce3fc59"
+    ],
+    "dissent": []
+  },
+  "dissent": [],
+  "arguments": [
+    {
+      "id": "arg_15d149cd",
+      "claim": "The shelling of Zagreb on 2–3 May 1995 was an indiscriminate attack because the M‑87 Orkan rockets could not be directed at a specific military objective and were used in densely populated areas.",
+      "reasoning": "Article 51(4) of Additional Protocol I prohibits indiscriminate attacks, defining them as attacks that employ a method or means of combat which cannot be directed at a specific military objective and therefore strike civilians or civilian objects without distinction. The Orkan rockets had a documented targeting error of up to one kilometre at the range used and were fired into Zagreb’s main square, shopping streets, a school, the airport and a children’s hospital—areas with a high concentration of civilians. This means the weapon system could not be directed at a specific military objective, satisfying the definition of an indiscriminate attack under AP I.",
+      "citations": [
+        {
+          "type": "treaty",
+          "instrument": "ap_i",
+          "article": "51",
+          "case_id": null,
+          "paragraph": null,
+          "rule_number": null,
+          "quoted_text": "Indiscriminate attacks are prohibited. Indiscriminate attacks are: (a) those which are not directed at a specific military objective; (b) those which employ a method or means of combat which cannot be directed at a specific military objective; or (c) those which employ a method or means of combat the effects of which cannot be limited as required by this Protocol; and consequently, in each such case, are of a nature to strike military objectives and civilians or civilian objects without distinction."
+        }
+      ],
+      "resolved_citations": [
+        {
+          "citation": {
+            "type": "treaty",
+            "instrument": "ap_i",
+            "article": "51",
+            "case_id": null,
+            "paragraph": null,
+            "rule_number": null,
+            "quoted_text": "Indiscriminate attacks are prohibited. Indiscriminate attacks are: (a) those which are not directed at a specific military objective; (b) those which employ a method or means of combat which cannot be directed at a specific military objective; or (c) those which employ a method or means of combat the effects of which cannot be limited as required by this Protocol; and consequently, in each such case, are of a nature to strike military objectives and civilians or civilian objects without distinction."
+          },
+          "status": "resolved",
+          "source_url": "https://ihl-databases.icrc.org/en/ihl-treaties/api-1977",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "arg_74b7fb89",
+      "claim": "The attacks were directed against civilian objects that were not military objectives, violating the prohibition on attacks against civilian objects.",
+      "reasoning": "Article 51(2) of Additional Protocol I states that the civilian population and individual civilians shall not be the object of attack. The targets hit—Zagreb’s main square, shopping streets, a school, the airport, the Croatian National Theatre and a children’s hospital—are civilian objects that do not qualify as military objectives. Under Article 8(2)(b)(ii) of the Rome Statute, intentionally directing attacks against civilian objects constitutes a war crime. The factual record shows no evidence that these sites were being used for military purposes, so the attacks breach both the customary rule of distinction and the statutory prohibitions.",
+      "citations": [
+        {
+          "type": "treaty",
+          "instrument": "ap_i",
+          "article": "51",
+          "case_id": null,
+          "paragraph": null,
+          "rule_number": null,
+          "quoted_text": "The civilian population as such, as well as individual civilians, shall not be the object of attack."
+        },
+        {
+          "type": "treaty",
+          "instrument": "rome_statute",
+          "article": "8(2)(b)(ii)",
+          "case_id": null,
+          "paragraph": null,
+          "rule_number": null,
+          "quoted_text": "Intentionally directing attacks against civilian objects, that is, objects which are not military objectives;"
+        }
+      ],
+      "resolved_citations": [
+        {
+          "citation": {
+            "type": "treaty",
+            "instrument": "ap_i",
+            "article": "51",
+            "case_id": null,
+            "paragraph": null,
+            "rule_number": null,
+            "quoted_text": "The civilian population as such, as well as individual civilians, shall not be the object of attack."
+          },
+          "status": "resolved",
+          "source_url": "https://ihl-databases.icrc.org/en/ihl-treaties/api-1977",
+          "note": null
+        },
+        {
+          "citation": {
+            "type": "treaty",
+            "instrument": "rome_statute",
+            "article": "8(2)(b)(ii)",
+            "case_id": null,
+            "paragraph": null,
+            "rule_number": null,
+            "quoted_text": "Intentionally directing attacks against civilian objects, that is, objects which are not military objectives;"
+          },
+          "status": "resolved",
+          "source_url": "https://www.icc-cpi.int/sites/default/files/RS-Eng.pdf",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "arg_b07fe346",
+      "claim": "The attacks were disproportionate because the expected civilian harm was excessive in relation to any concrete and direct military advantage.",
+      "reasoning": "Article 51(5)(b) of Additional Protocol I prohibits attacks that may be expected to cause incidental loss of civilian life, injury or damage which would be excessive compared with the concrete and direct military advantage anticipated. The use of cluster munitions with 288 bomblets each, each releasing 420 steel pellets, in a city centre caused five civilian deaths and over 160 serious injuries on 2 May and additional casualties on 3 May. Given the limited military value of the alleged targets (Ministry of Interior, Ministry of Defence, airport and presidential palace) and the one‑kilometre inaccuracy of the system, the civilian harm far outweighed any plausible advantage. This also satisfies Article 8(2)(b)(iv) of the Rome Statute, which criminalises attacks launched with knowledge that they will cause excessive civilian loss.",
+      "citations": [
+        {
+          "type": "treaty",
+          "instrument": "ap_i",
+          "article": "51",
+          "case_id": null,
+          "paragraph": null,
+          "rule_number": null,
+          "quoted_text": "an attack which may be expected to cause incidental loss of civilian life, injury to civilians, damage to civilian objects, or a combination thereof, which would be excessive in relation to the concrete and direct military advantage anticipated."
+        },
+        {
+          "type": "treaty",
+          "instrument": "rome_statute",
+          "article": "8(2)(b)(iv)",
+          "case_id": null,
+          "paragraph": null,
+          "rule_number": null,
+          "quoted_text": "Intentionally launching an attack in the knowledge that such attack will cause incidental loss of life or injury to civilians or damage to civilian objects, which would be clearly excessive in relation to the concrete and direct overall military advantage anticipated;"
+        }
+      ],
+      "resolved_citations": [
+        {
+          "citation": {
+            "type": "treaty",
+            "instrument": "ap_i",
+            "article": "51",
+            "case_id": null,
+            "paragraph": null,
+            "rule_number": null,
+            "quoted_text": "an attack which may be expected to cause incidental loss of civilian life, injury to civilians, damage to civilian objects, or a combination thereof, which would be excessive in relation to the concrete and direct military advantage anticipated."
+          },
+          "status": "resolved",
+          "source_url": "https://ihl-databases.icrc.org/en/ihl-treaties/api-1977",
+          "note": null
+        },
+        {
+          "citation": {
+            "type": "treaty",
+            "instrument": "rome_statute",
+            "article": "8(2)(b)(iv)",
+            "case_id": null,
+            "paragraph": null,
+            "rule_number": null,
+            "quoted_text": "Intentionally launching an attack in the knowledge that such attack will cause incidental loss of life or injury to civilians or damage to civilian objects, which would be clearly excessive in relation to the concrete and direct overall military advantage anticipated;"
+          },
+          "status": "resolved",
+          "source_url": "https://www.icc-cpi.int/sites/default/files/RS-Eng.pdf",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "arg_c9075d21",
+      "claim": "The shelling constituted a prohibited reprisal against the civilian population.",
+      "reasoning": "Article 51(6) of Additional Protocol I expressly forbids attacks against civilians carried out as reprisals. The Defence’s argument that the rockets were launched as retaliation for Croatian forces’ conduct during Operation Flash demonstrates a retaliatory motive directed at the civilian population of Zagreb. This motive satisfies the definition of a reprisal, rendering the attacks unlawful under customary IHL and AP I.",
+      "citations": [
+        {
+          "type": "treaty",
+          "instrument": "ap_i",
+          "article": "51",
+          "case_id": null,
+          "paragraph": null,
+          "rule_number": null,
+          "quoted_text": "Attacks against the civilian population or civilians by way of reprisals are prohibited."
+        }
+      ],
+      "resolved_citations": [
+        {
+          "citation": {
+            "type": "treaty",
+            "instrument": "ap_i",
+            "article": "51",
+            "case_id": null,
+            "paragraph": null,
+            "rule_number": null,
+            "quoted_text": "Attacks against the civilian population or civilians by way of reprisals are prohibited."
+          },
+          "status": "resolved",
+          "source_url": "https://ihl-databases.icrc.org/en/ihl-treaties/api-1977",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "arg_389bb166",
+      "claim": "The use of M‑87 Orkan rockets against Zagreb on 2–3 May 1995 was an indiscriminate attack because the weapon’s cluster munition design and documented one‑kilometre targeting error meant it could not be directed at a specific military objective.",
+      "reasoning": "Article 51(4)(b) of Additional Protocol I prohibits attacks that employ a method or means of combat which cannot be directed at a specific military objective. The Orkan rockets, each carrying 288 bomblets that disperse over a wide area, combined with a known targeting error of up to one kilometre at the range used, demonstrate that the means of combat could not be precisely aimed at a discrete target. Deploying such a weapon into densely populated zones (main square, shopping streets, school, airport, theatre, children’s hospital) therefore satisfies the definition of an indiscriminate attack.",
+      "citations": [
+        {
+          "type": "treaty",
+          "instrument": "ap_i",
+          "article": "51",
+          "case_id": null,
+          "paragraph": null,
+          "rule_number": null,
+          "quoted_text": "those which employ a method or means of combat which cannot be directed at a specific military objective;"
+        }
+      ],
+      "resolved_citations": [
+        {
+          "citation": {
+            "type": "treaty",
+            "instrument": "ap_i",
+            "article": "51",
+            "case_id": null,
+            "paragraph": null,
+            "rule_number": null,
+            "quoted_text": "those which employ a method or means of combat which cannot be directed at a specific military objective;"
+          },
+          "status": "resolved",
+          "source_url": "https://ihl-databases.icrc.org/en/ihl-treaties/api-1977",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "arg_ff1b37d8",
+      "claim": "The rockets were intentionally directed at civilian objects that were not military objectives, violating the prohibition on attacks against civilian objects.",
+      "reasoning": "Article 51(2) of Additional Protocol I states that the civilian population and individual civilians shall not be the object of attack. The sites hit—Zagreb’s main square, shopping streets, a school, the airport, the Croatian National Theatre and a children’s hospital—are civilian objects not used for military purposes. Intentional targeting of these objects therefore breaches Article 51(2) and the corresponding war‑crime provision of Article 8(2)(b)(ii) of the Rome Statute, which criminalises intentional attacks against civilian objects.",
+      "citations": [
+        {
+          "type": "treaty",
+          "instrument": "ap_i",
+          "article": "51",
+          "case_id": null,
+          "paragraph": null,
+          "rule_number": null,
+          "quoted_text": "The civilian population as such, as well as individual civilians, shall not be the object of attack."
+        },
+        {
+          "type": "treaty",
+          "instrument": "rome_statute",
+          "article": "8(2)(b)(ii)",
+          "case_id": null,
+          "paragraph": null,
+          "rule_number": null,
+          "quoted_text": "Intentionally directing attacks against civilian objects, that is, objects which are not military objectives;"
+        }
+      ],
+      "resolved_citations": [
+        {
+          "citation": {
+            "type": "treaty",
+            "instrument": "ap_i",
+            "article": "51",
+            "case_id": null,
+            "paragraph": null,
+            "rule_number": null,
+            "quoted_text": "The civilian population as such, as well as individual civilians, shall not be the object of attack."
+          },
+          "status": "resolved",
+          "source_url": "https://ihl-databases.icrc.org/en/ihl-treaties/api-1977",
+          "note": null
+        },
+        {
+          "citation": {
+            "type": "treaty",
+            "instrument": "rome_statute",
+            "article": "8(2)(b)(ii)",
+            "case_id": null,
+            "paragraph": null,
+            "rule_number": null,
+            "quoted_text": "Intentionally directing attacks against civilian objects, that is, objects which are not military objectives;"
+          },
+          "status": "resolved",
+          "source_url": "https://www.icc-cpi.int/sites/default/files/RS-Eng.pdf",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "arg_9ce3fc59",
+      "claim": "The attacks were disproportionate because the expected civilian harm was clearly excessive in relation to the limited concrete and direct military advantage anticipated.",
+      "reasoning": "Article 51(5)(b) of Additional Protocol I prohibits attacks that may be expected to cause incidental loss of civilian life, injury or damage which would be excessive compared with the concrete and direct military advantage anticipated. The use of cluster munitions with 288 bomblets each, releasing thousands of steel pellets, in a city centre caused five civilian deaths and over 210 injuries, while the alleged military targets (Ministry of Interior, Ministry of Defence, airport, presidential palace) offered at most a marginal advantage given the weapon’s inaccuracy. This imbalance satisfies the proportionality prohibition. The same principle is reflected in Article 8(2)(b)(iv) of the Rome Statute, which criminalises launching an attack with knowledge that it will cause excessive civilian harm.",
+      "citations": [
+        {
+          "type": "treaty",
+          "instrument": "ap_i",
+          "article": "51",
+          "case_id": null,
+          "paragraph": null,
+          "rule_number": null,
+          "quoted_text": "an attack which may be expected to cause incidental loss of civilian life, injury to civilians, damage to civilian objects, or a combination thereof, which would be excessive in relation to the concrete and direct military advantage anticipated."
+        },
+        {
+          "type": "treaty",
+          "instrument": "rome_statute",
+          "article": "8(2)(b)(iv)",
+          "case_id": null,
+          "paragraph": null,
+          "rule_number": null,
+          "quoted_text": "Intentionally launching an attack in the knowledge that such attack will cause incidental loss of life or injury to civilians or damage to civilian objects or widespread, long-term and severe damage to the natural environment which would be clearly excessive in relation to the concrete and direct overall military advantage anticipated;"
+        }
+      ],
+      "resolved_citations": [
+        {
+          "citation": {
+            "type": "treaty",
+            "instrument": "ap_i",
+            "article": "51",
+            "case_id": null,
+            "paragraph": null,
+            "rule_number": null,
+            "quoted_text": "an attack which may be expected to cause incidental loss of civilian life, injury to civilians, damage to civilian objects, or a combination thereof, which would be excessive in relation to the concrete and direct military advantage anticipated."
+          },
+          "status": "resolved",
+          "source_url": "https://ihl-databases.icrc.org/en/ihl-treaties/api-1977",
+          "note": null
+        },
+        {
+          "citation": {
+            "type": "treaty",
+            "instrument": "rome_statute",
+            "article": "8(2)(b)(iv)",
+            "case_id": null,
+            "paragraph": null,
+            "rule_number": null,
+            "quoted_text": "Intentionally launching an attack in the knowledge that such attack will cause incidental loss of life or injury to civilians or damage to civilian objects or widespread, long-term and severe damage to the natural environment which would be clearly excessive in relation to the concrete and direct overall military advantage anticipated;"
+          },
+          "status": "resolved",
+          "source_url": "https://www.icc-cpi.int/sites/default/files/RS-Eng.pdf",
+          "note": null
+        }
+      ]
+    }
+  ],
+  "objections": [
+    {
+      "id": "obj_a9fcec5f",
+      "raised_by": "attacker_doctrinal",
+      "target_argument_id": "arg_15d149cd",
+      "ground": "The argument conflates the legal concept of an indiscriminate attack with a mere lack of precision, failing to establish that the weapon system inherently could not be directed at a specific military objective.",
+      "reasoning": "Article 51(4)(b) of Additional Protocol I defines an indiscriminate attack as employing a method or means of combat which cannot be directed at a specific military objective. A targeting error of one kilometre does not automatically render a weapon system incapable of direction; it merely mandates stricter precautions or may render the attack unlawful under the proportionality rule in Article 51(5)(b). The legal test requires a determination that the means or method itself precludes targeting, not simply that civilian harm occurred due to inaccuracy.",
+      "citations": [
+        {
+          "type": "treaty",
+          "instrument": "ap_i",
+          "article": "51(4)(b)",
+          "case_id": null,
+          "paragraph": null,
+          "rule_number": null,
+          "quoted_text": null
+        },
+        {
+          "type": "treaty",
+          "instrument": "ap_i",
+          "article": "51(5)(b)",
+          "case_id": null,
+          "paragraph": null,
+          "rule_number": null,
+          "quoted_text": null
+        }
+      ],
+      "resolved_citations": [
+        {
+          "citation": {
+            "type": "treaty",
+            "instrument": "ap_i",
+            "article": "51(4)(b)",
+            "case_id": null,
+            "paragraph": null,
+            "rule_number": null,
+            "quoted_text": null
+          },
+          "status": "resolved",
+          "source_url": "https://ihl-databases.icrc.org/en/ihl-treaties/api-1977",
+          "note": null
+        },
+        {
+          "citation": {
+            "type": "treaty",
+            "instrument": "ap_i",
+            "article": "51(5)(b)",
+            "case_id": null,
+            "paragraph": null,
+            "rule_number": null,
+            "quoted_text": null
+          },
+          "status": "resolved",
+          "source_url": "https://ihl-databases.icrc.org/en/ihl-treaties/api-1977",
+          "note": null
+        }
+      ],
+      "severity": "material",
+      "disposition": "sustained",
+      "disposition_reasoning": "The objection correctly identifies that Article 51(4)(b) AP I addresses weapons that by their nature cannot be directed at a specific military objective, not merely inaccurate weapons. A 1 km targeting error engages the proportionality rule (Art. 51(5)(b)) and the prohibition on area bombardment (Art. 51(4)(a)), not automatically Art. 51(4)(b). The argument arg_15d149cd (and its duplicate arg_389bb166) is therefore narrowed but not fatal to the overall conclusion."
+    },
+    {
+      "id": "obj_39a4c504",
+      "raised_by": "attacker_doctrinal",
+      "target_argument_id": "arg_c9075d21",
+      "ground": "The argument erroneously treats the Defence's characterization of the motive as established fact, rather than challenging the legal sufficiency of the evidence to prove a retaliatory intent.",
+      "reasoning": "Article 51(6) of Additional Protocol I prohibits reprisals against the civilian population. However, the existence of a retaliatory motive is a factual question. The Defence's argument that the attacks were reprisals is a legal characterization of the evidence; it does not constitute proof of such intent. The Tribunal must assess whether the evidence establishes that the primary purpose was to spread terror or retaliate, not simply whether the Defence raised the issue.",
+      "citations": [
+        {
+          "type": "treaty",
+          "instrument": "ap_i",
+          "article": "51(6)",
+          "case_id": null,
+          "paragraph": null,
+          "rule_number": null,
+          "quoted_text": null
+        }
+      ],
+      "resolved_citations": [
+        {
+          "citation": {
+            "type": "treaty",
+            "instrument": "ap_i",
+            "article": "51(6)",
+            "case_id": null,
+            "paragraph": null,
+            "rule_number": null,
+            "quoted_text": null
+          },
+          "status": "resolved",
+          "source_url": "https://ihl-databases.icrc.org/en/ihl-treaties/api-1977",
+          "note": null
+        }
+      ],
+      "severity": "minor",
+      "disposition": "sustained",
+      "disposition_reasoning": "The argument arg_c9075d21 treats the Defence's legal characterization ('the attacks were reprisals') as established proof of retaliatory intent against civilians. Whether a reprisal occurred is a factual determination requiring evidence of specific intent to coerce the adversary through violence against civilians; the Defence's pleading alone does not suffice."
+    },
+    {
+      "id": "obj_d0bf76c8",
+      "raised_by": "attacker_doctrinal",
+      "target_argument_id": "arg_c9075d21",
+      "ground": "The argument conflates a military motive (retaliation for operations) with the legal definition of reprisals against civilians.",
+      "reasoning": "Article 51(6) prohibits reprisals against the civilian population. Conduct during 'Operation Flash' involved armed forces, not the civilian population of Zagreb. Retaliation for military operations is not a 'reprisal' against civilians under AP I. The Defence's alleged motive does not satisfy the element of directing violence at civilians for the purpose of coercing the adversary to cease hostilities.",
+      "citations": [
+        {
+          "type": "treaty",
+          "instrument": "ap_i",
+          "article": "51(6)",
+          "case_id": null,
+          "paragraph": null,
+          "rule_number": null,
+          "quoted_text": null
+        }
+      ],
+      "resolved_citations": [
+        {
+          "citation": {
+            "type": "treaty",
+            "instrument": "ap_i",
+            "article": "51(6)",
+            "case_id": null,
+            "paragraph": null,
+            "rule_number": null,
+            "quoted_text": null
+          },
+          "status": "resolved",
+          "source_url": "https://ihl-databases.icrc.org/en/ihl-treaties/api-1977",
+          "note": null
+        }
+      ],
+      "severity": "fatal",
+      "disposition": "sustained",
+      "disposition_reasoning": "The objection correctly distinguishes retaliation for military operations (Operation Flash) from a reprisal against the civilian population prohibited by Article 51(6) AP I. A reprisal against civilians requires that the violence be directed at civilians for the purpose of compelling the adversary to cease unlawful conduct; mere retaliation for a military defeat does not meet this definition. The argument arg_c9075d21 conflates the two concepts."
+    }
+  ],
+  "context": [
+    {
+      "citation": {
+        "type": "treaty",
+        "instrument": "ccw_p_iii",
+        "article": "2(3)",
+        "case_id": null,
+        "paragraph": null,
+        "rule_number": null,
+        "quoted_text": null
+      },
+      "status": "resolved",
+      "source_url": "https://ihl-databases.icrc.org/en/ihl-treaties/ccw-protocol-iii-1980",
+      "note": null
+    },
+    {
+      "citation": {
+        "type": "treaty",
+        "instrument": "ccw_p_iii",
+        "article": "2(2)",
+        "case_id": null,
+        "paragraph": null,
+        "rule_number": null,
+        "quoted_text": null
+      },
+      "status": "resolved",
+      "source_url": "https://ihl-databases.icrc.org/en/ihl-treaties/ccw-protocol-iii-1980",
+      "note": null
+    },
+    {
+      "citation": {
+        "type": "treaty",
+        "instrument": "rome_statute",
+        "article": "8",
+        "case_id": null,
+        "paragraph": null,
+        "rule_number": null,
+        "quoted_text": null
+      },
+      "status": "resolved",
+      "source_url": "https://www.icc-cpi.int/sites/default/files/RS-Eng.pdf",
+      "note": null
+    },
+    {
+      "citation": {
+        "type": "treaty",
+        "instrument": "ap_i",
+        "article": "51",
+        "case_id": null,
+        "paragraph": null,
+        "rule_number": null,
+        "quoted_text": null
+      },
+      "status": "resolved",
+      "source_url": "https://ihl-databases.icrc.org/en/ihl-treaties/api-1977",
+      "note": null
+    },
+    {
+      "citation": {
+        "type": "treaty",
+        "instrument": "ccw_p_iii",
+        "article": "2",
+        "case_id": null,
+        "paragraph": null,
+        "rule_number": null,
+        "quoted_text": null
+      },
+      "status": "resolved",
+      "source_url": "https://ihl-databases.icrc.org/en/ihl-treaties/ccw-protocol-iii-1980",
+      "note": null
+    },
+    {
+      "citation": {
+        "type": "treaty",
+        "instrument": "ap_i",
+        "article": "85(3)(a)",
+        "case_id": null,
+        "paragraph": null,
+        "rule_number": null,
+        "quoted_text": null
+      },
+      "status": "resolved",
+      "source_url": "https://ihl-databases.icrc.org/en/ihl-treaties/api-1977",
+      "note": null
+    },
+    {
+      "citation": {
+        "type": "treaty",
+        "instrument": "ap_i",
+        "article": "85(3)(b)",
+        "case_id": null,
+        "paragraph": null,
+        "rule_number": null,
+        "quoted_text": null
+      },
+      "status": "resolved",
+      "source_url": "https://ihl-databases.icrc.org/en/ihl-treaties/api-1977",
+      "note": null
+    },
+    {
+      "citation": {
+        "type": "treaty",
+        "instrument": "ccw_p_v",
+        "article": "4(2)",
+        "case_id": null,
+        "paragraph": null,
+        "rule_number": null,
+        "quoted_text": null
+      },
+      "status": "resolved",
+      "source_url": "https://ihl-databases.icrc.org/en/ihl-treaties/ccw-protocol-v-2003",
+      "note": null
+    }
+  ],
+  "turns": [
+    {
+      "id": "turn_4ada1bc3",
+      "round_number": 1,
+      "role": "presenter",
+      "model_id": "groq/openai/gpt-oss-120b",
+      "prompt_id": "presenter/opening",
+      "prompt_hash": "a96166e0fdcc5753ec632f2eeca37ac6f3ba5e32439a7fc2ef70224411f2fa44",
+      "arguments": [
+        {
+          "id": "arg_15d149cd",
+          "claim": "The shelling of Zagreb on 2–3 May 1995 was an indiscriminate attack because the M‑87 Orkan rockets could not be directed at a specific military objective and were used in densely populated areas.",
+          "reasoning": "Article 51(4) of Additional Protocol I prohibits indiscriminate attacks, defining them as attacks that employ a method or means of combat which cannot be directed at a specific military objective and therefore strike civilians or civilian objects without distinction. The Orkan rockets had a documented targeting error of up to one kilometre at the range used and were fired into Zagreb’s main square, shopping streets, a school, the airport and a children’s hospital—areas with a high concentration of civilians. This means the weapon system could not be directed at a specific military objective, satisfying the definition of an indiscriminate attack under AP I.",
+          "citations": [
+            {
+              "type": "treaty",
+              "instrument": "ap_i",
+              "article": "51",
+              "case_id": null,
+              "paragraph": null,
+              "rule_number": null,
+              "quoted_text": "Indiscriminate attacks are prohibited. Indiscriminate attacks are: (a) those which are not directed at a specific military objective; (b) those which employ a method or means of combat which cannot be directed at a specific military objective; or (c) those which employ a method or means of combat the effects of which cannot be limited as required by this Protocol; and consequently, in each such case, are of a nature to strike military objectives and civilians or civilian objects without distinction."
+            }
+          ],
+          "resolved_citations": [
+            {
+              "citation": {
+                "type": "treaty",
+                "instrument": "ap_i",
+                "article": "51",
+                "case_id": null,
+                "paragraph": null,
+                "rule_number": null,
+                "quoted_text": "Indiscriminate attacks are prohibited. Indiscriminate attacks are: (a) those which are not directed at a specific military objective; (b) those which employ a method or means of combat which cannot be directed at a specific military objective; or (c) those which employ a method or means of combat the effects of which cannot be limited as required by this Protocol; and consequently, in each such case, are of a nature to strike military objectives and civilians or civilian objects without distinction."
+              },
+              "status": "resolved",
+              "source_url": "https://ihl-databases.icrc.org/en/ihl-treaties/api-1977",
+              "note": null
+            }
+          ]
+        },
+        {
+          "id": "arg_74b7fb89",
+          "claim": "The attacks were directed against civilian objects that were not military objectives, violating the prohibition on attacks against civilian objects.",
+          "reasoning": "Article 51(2) of Additional Protocol I states that the civilian population and individual civilians shall not be the object of attack. The targets hit—Zagreb’s main square, shopping streets, a school, the airport, the Croatian National Theatre and a children’s hospital—are civilian objects that do not qualify as military objectives. Under Article 8(2)(b)(ii) of the Rome Statute, intentionally directing attacks against civilian objects constitutes a war crime. The factual record shows no evidence that these sites were being used for military purposes, so the attacks breach both the customary rule of distinction and the statutory prohibitions.",
+          "citations": [
+            {
+              "type": "treaty",
+              "instrument": "ap_i",
+              "article": "51",
+              "case_id": null,
+              "paragraph": null,
+              "rule_number": null,
+              "quoted_text": "The civilian population as such, as well as individual civilians, shall not be the object of attack."
+            },
+            {
+              "type": "treaty",
+              "instrument": "rome_statute",
+              "article": "8(2)(b)(ii)",
+              "case_id": null,
+              "paragraph": null,
+              "rule_number": null,
+              "quoted_text": "Intentionally directing attacks against civilian objects, that is, objects which are not military objectives;"
+            }
+          ],
+          "resolved_citations": [
+            {
+              "citation": {
+                "type": "treaty",
+                "instrument": "ap_i",
+                "article": "51",
+                "case_id": null,
+                "paragraph": null,
+                "rule_number": null,
+                "quoted_text": "The civilian population as such, as well as individual civilians, shall not be the object of attack."
+              },
+              "status": "resolved",
+              "source_url": "https://ihl-databases.icrc.org/en/ihl-treaties/api-1977",
+              "note": null
+            },
+            {
+              "citation": {
+                "type": "treaty",
+                "instrument": "rome_statute",
+                "article": "8(2)(b)(ii)",
+                "case_id": null,
+                "paragraph": null,
+                "rule_number": null,
+                "quoted_text": "Intentionally directing attacks against civilian objects, that is, objects which are not military objectives;"
+              },
+              "status": "resolved",
+              "source_url": "https://www.icc-cpi.int/sites/default/files/RS-Eng.pdf",
+              "note": null
+            }
+          ]
+        },
+        {
+          "id": "arg_b07fe346",
+          "claim": "The attacks were disproportionate because the expected civilian harm was excessive in relation to any concrete and direct military advantage.",
+          "reasoning": "Article 51(5)(b) of Additional Protocol I prohibits attacks that may be expected to cause incidental loss of civilian life, injury or damage which would be excessive compared with the concrete and direct military advantage anticipated. The use of cluster munitions with 288 bomblets each, each releasing 420 steel pellets, in a city centre caused five civilian deaths and over 160 serious injuries on 2 May and additional casualties on 3 May. Given the limited military value of the alleged targets (Ministry of Interior, Ministry of Defence, airport and presidential palace) and the one‑kilometre inaccuracy of the system, the civilian harm far outweighed any plausible advantage. This also satisfies Article 8(2)(b)(iv) of the Rome Statute, which criminalises attacks launched with knowledge that they will cause excessive civilian loss.",
+          "citations": [
+            {
+              "type": "treaty",
+              "instrument": "ap_i",
+              "article": "51",
+              "case_id": null,
+              "paragraph": null,
+              "rule_number": null,
+              "quoted_text": "an attack which may be expected to cause incidental loss of civilian life, injury to civilians, damage to civilian objects, or a combination thereof, which would be excessive in relation to the concrete and direct military advantage anticipated."
+            },
+            {
+              "type": "treaty",
+              "instrument": "rome_statute",
+              "article": "8(2)(b)(iv)",
+              "case_id": null,
+              "paragraph": null,
+              "rule_number": null,
+              "quoted_text": "Intentionally launching an attack in the knowledge that such attack will cause incidental loss of life or injury to civilians or damage to civilian objects, which would be clearly excessive in relation to the concrete and direct overall military advantage anticipated;"
+            }
+          ],
+          "resolved_citations": [
+            {
+              "citation": {
+                "type": "treaty",
+                "instrument": "ap_i",
+                "article": "51",
+                "case_id": null,
+                "paragraph": null,
+                "rule_number": null,
+                "quoted_text": "an attack which may be expected to cause incidental loss of civilian life, injury to civilians, damage to civilian objects, or a combination thereof, which would be excessive in relation to the concrete and direct military advantage anticipated."
+              },
+              "status": "resolved",
+              "source_url": "https://ihl-databases.icrc.org/en/ihl-treaties/api-1977",
+              "note": null
+            },
+            {
+              "citation": {
+                "type": "treaty",
+                "instrument": "rome_statute",
+                "article": "8(2)(b)(iv)",
+                "case_id": null,
+                "paragraph": null,
+                "rule_number": null,
+                "quoted_text": "Intentionally launching an attack in the knowledge that such attack will cause incidental loss of life or injury to civilians or damage to civilian objects, which would be clearly excessive in relation to the concrete and direct overall military advantage anticipated;"
+              },
+              "status": "resolved",
+              "source_url": "https://www.icc-cpi.int/sites/default/files/RS-Eng.pdf",
+              "note": null
+            }
+          ]
+        },
+        {
+          "id": "arg_c9075d21",
+          "claim": "The shelling constituted a prohibited reprisal against the civilian population.",
+          "reasoning": "Article 51(6) of Additional Protocol I expressly forbids attacks against civilians carried out as reprisals. The Defence’s argument that the rockets were launched as retaliation for Croatian forces’ conduct during Operation Flash demonstrates a retaliatory motive directed at the civilian population of Zagreb. This motive satisfies the definition of a reprisal, rendering the attacks unlawful under customary IHL and AP I.",
+          "citations": [
+            {
+              "type": "treaty",
+              "instrument": "ap_i",
+              "article": "51",
+              "case_id": null,
+              "paragraph": null,
+              "rule_number": null,
+              "quoted_text": "Attacks against the civilian population or civilians by way of reprisals are prohibited."
+            }
+          ],
+          "resolved_citations": [
+            {
+              "citation": {
+                "type": "treaty",
+                "instrument": "ap_i",
+                "article": "51",
+                "case_id": null,
+                "paragraph": null,
+                "rule_number": null,
+                "quoted_text": "Attacks against the civilian population or civilians by way of reprisals are prohibited."
+              },
+              "status": "resolved",
+              "source_url": "https://ihl-databases.icrc.org/en/ihl-treaties/api-1977",
+              "note": null
+            }
+          ]
+        }
+      ],
+      "objections": [],
+      "raw_response": "{\n  \"arguments\": [\n    {\n      \"claim\": \"The shelling of Zagreb on 2–3 May 1995 was an indiscriminate attack because the M‑87 Orkan rockets could not be directed at a specific military objective and were used in densely populated areas.\",\n      \"reasoning\": \"Article 51(4) of Additional Protocol I prohibits indiscriminate attacks, defining them as attacks that employ a method or means of combat which cannot be directed at a specific military objective and therefore strike civilians or civilian objects without distinction. The Orkan rockets had a documented targeting error of up to one kilometre at the range used and were fired into Zagreb’s main square, shopping streets, a school, the airport and a children’s hospital—areas with a high concentration of civilians. This means the weapon system could not be directed at a specific military objective, satisfying the definition of an indiscriminate attack under AP I.\",\n      \"citations\": [\n        {\n          \"type\": \"treaty\",\n          \"instrument\": \"ap_i\",\n          \"article\": \"51\",\n          \"quoted_text\": \"Indiscriminate attacks are prohibited. Indiscriminate attacks are: (a) those which are not directed at a specific military objective; (b) those which employ a method or means of combat which cannot be directed at a specific military objective; or (c) those which employ a method or means of combat the effects of which cannot be limited as required by this Protocol; and consequently, in each such case, are of a nature to strike military objectives and civilians or civilian objects without distinction.\"\n        }\n      ]\n    },\n    {\n      \"claim\": \"The attacks were directed against civilian objects that were not military objectives, violating the prohibition on attacks against civilian objects.\",\n      \"reasoning\": \"Article 51(2) of Additional Protocol I states that the civilian population and individual civilians shall not be the object of attack. The targets hit—Zagreb’s main square, shopping streets, a school, the airport, the Croatian National Theatre and a children’s hospital—are civilian objects that do not qualify as military objectives. Under Article 8(2)(b)(ii) of the Rome Statute, intentionally directing attacks against civilian objects constitutes a war crime. The factual record shows no evidence that these sites were being used for military purposes, so the attacks breach both the customary rule of distinction and the statutory prohibitions.\",\n      \"citations\": [\n        {\n          \"type\": \"treaty\",\n          \"instrument\": \"ap_i\",\n          \"article\": \"51\",\n          \"quoted_text\": \"The civilian population as such, as well as individual civilians, shall not be the object of attack.\"\n        },\n        {\n          \"type\": \"treaty\",\n          \"instrument\": \"rome_statute\",\n          \"article\": \"8(2)(b)(ii)\",\n          \"quoted_text\": \"Intentionally directing attacks against civilian objects, that is, objects which are not military objectives;\"\n        }\n      ]\n    },\n    {\n      \"claim\": \"The attacks were disproportionate because the expected civilian harm was excessive in relation to any concrete and direct military advantage.\",\n      \"reasoning\": \"Article 51(5)(b) of Additional Protocol I prohibits attacks that may be expected to cause incidental loss of civilian life, injury or damage which would be excessive compared with the concrete and direct military advantage anticipated. The use of cluster munitions with 288 bomblets each, each releasing 420 steel pellets, in a city centre caused five civilian deaths and over 160 serious injuries on 2 May and additional casualties on 3 May. Given the limited military value of the alleged targets (Ministry of Interior, Ministry of Defence, airport and presidential palace) and the one‑kilometre inaccuracy of the system, the civilian harm far outweighed any plausible advantage. This also satisfies Article 8(2)(b)(iv) of the Rome Statute, which criminalises attacks launched with knowledge that they will cause excessive civilian loss.\",\n      \"citations\": [\n        {\n          \"type\": \"treaty\",\n          \"instrument\": \"ap_i\",\n          \"article\": \"51\",\n          \"quoted_text\": \"an attack which may be expected to cause incidental loss of civilian life, injury to civilians, damage to civilian objects, or a combination thereof, which would be excessive in relation to the concrete and direct military advantage anticipated.\"\n        },\n        {\n          \"type\": \"treaty\",\n          \"instrument\": \"rome_statute\",\n          \"article\": \"8(2)(b)(iv)\",\n          \"quoted_text\": \"Intentionally launching an attack in the knowledge that such attack will cause incidental loss of life or injury to civilians or damage to civilian objects, which would be clearly excessive in relation to the concrete and direct overall military advantage anticipated;\"\n        }\n      ]\n    },\n    {\n      \"claim\": \"The shelling constituted a prohibited reprisal against the civilian population.\",\n      \"reasoning\": \"Article 51(6) of Additional Protocol I expressly forbids attacks against civilians carried out as reprisals. The Defence’s argument that the rockets were launched as retaliation for Croatian forces’ conduct during Operation Flash demonstrates a retaliatory motive directed at the civilian population of Zagreb. This motive satisfies the definition of a reprisal, rendering the attacks unlawful under customary IHL and AP I.\",\n      \"citations\": [\n        {\n          \"type\": \"treaty\",\n          \"instrument\": \"ap_i\",\n          \"article\": \"51\",\n          \"quoted_text\": \"Attacks against the civilian population or civilians by way of reprisals are prohibited.\"\n        }\n      ]\n    }\n  ]\n}",
+      "started_at": "2026-11-24T02:25:46.442357Z",
+      "completed_at": "2026-11-24T02:26:25.153778Z",
+      "prompt_tokens": 4678,
+      "completion_tokens": 3614,
+      "error": null
+    },
+    {
+      "id": "turn_9008b85e",
+      "round_number": 1,
+      "role": "attacker_doctrinal",
+      "model_id": "groq/qwen/qwen3.8-27b",
+      "prompt_id": "attacker_doctrinal/challenge",
+      "prompt_hash": "b140a47ebc594b20924d8d8a3184d397fa0030a3b1af4241761702dbcfb85cf6",
+      "arguments": [],
+      "objections": [
+        {
+          "id": "obj_a9fcec5f",
+          "raised_by": "attacker_doctrinal",
+          "target_argument_id": "arg_15d149cd",
+          "ground": "The argument conflates the legal concept of an indiscriminate attack with a mere lack of precision, failing to establish that the weapon system inherently could not be directed at a specific military objective.",
+          "reasoning": "Article 51(4)(b) of Additional Protocol I defines an indiscriminate attack as employing a method or means of combat which cannot be directed at a specific military objective. A targeting error of one kilometre does not automatically render a weapon system incapable of direction; it merely mandates stricter precautions or may render the attack unlawful under the proportionality rule in Article 51(5)(b). The legal test requires a determination that the means or method itself precludes targeting, not simply that civilian harm occurred due to inaccuracy.",
+          "citations": [
+            {
+              "type": "treaty",
+              "instrument": "ap_i",
+              "article": "51(4)(b)",
+              "case_id": null,
+              "paragraph": null,
+              "rule_number": null,
+              "quoted_text": null
+            },
+            {
+              "type": "treaty",
+              "instrument": "ap_i",
+              "article": "51(5)(b)",
+              "case_id": null,
+              "paragraph": null,
+              "rule_number": null,
+              "quoted_text": null
+            }
+          ],
+          "resolved_citations": [
+            {
+              "citation": {
+                "type": "treaty",
+                "instrument": "ap_i",
+                "article": "51(4)(b)",
+                "case_id": null,
+                "paragraph": null,
+                "rule_number": null,
+                "quoted_text": null
+              },
+              "status": "resolved",
+              "source_url": "https://ihl-databases.icrc.org/en/ihl-treaties/api-1977",
+              "note": null
+            },
+            {
+              "citation": {
+                "type": "treaty",
+                "instrument": "ap_i",
+                "article": "51(5)(b)",
+                "case_id": null,
+                "paragraph": null,
+                "rule_number": null,
+                "quoted_text": null
+              },
+              "status": "resolved",
+              "source_url": "https://ihl-databases.icrc.org/en/ihl-treaties/api-1977",
+              "note": null
+            }
+          ],
+          "severity": "material",
+          "disposition": "sustained",
+          "disposition_reasoning": "The objection correctly identifies that Article 51(4)(b) AP I addresses weapons that by their nature cannot be directed at a specific military objective, not merely inaccurate weapons. A 1 km targeting error engages the proportionality rule (Art. 51(5)(b)) and the prohibition on area bombardment (Art. 51(4)(a)), not automatically Art. 51(4)(b). The argument arg_15d149cd (and its duplicate arg_389bb166) is therefore narrowed but not fatal to the overall conclusion."
+        },
+        {
+          "id": "obj_39a4c504",
+          "raised_by": "attacker_doctrinal",
+          "target_argument_id": "arg_c9075d21",
+          "ground": "The argument erroneously treats the Defence's characterization of the motive as established fact, rather than challenging the legal sufficiency of the evidence to prove a retaliatory intent.",
+          "reasoning": "Article 51(6) of Additional Protocol I prohibits reprisals against the civilian population. However, the existence of a retaliatory motive is a factual question. The Defence's argument that the attacks were reprisals is a legal characterization of the evidence; it does not constitute proof of such intent. The Tribunal must assess whether the evidence establishes that the primary purpose was to spread terror or retaliate, not simply whether the Defence raised the issue.",
+          "citations": [
+            {
+              "type": "treaty",
+              "instrument": "ap_i",
+              "article": "51(6)",
+              "case_id": null,
+              "paragraph": null,
+              "rule_number": null,
+              "quoted_text": null
+            }
+          ],
+          "resolved_citations": [
+            {
+              "citation": {
+                "type": "treaty",
+                "instrument": "ap_i",
+                "article": "51(6)",
+                "case_id": null,
+                "paragraph": null,
+                "rule_number": null,
+                "quoted_text": null
+              },
+              "status": "resolved",
+              "source_url": "https://ihl-databases.icrc.org/en/ihl-treaties/api-1977",
+              "note": null
+            }
+          ],
+          "severity": "minor",
+          "disposition": "sustained",
+          "disposition_reasoning": "The argument arg_c9075d21 treats the Defence's legal characterization ('the attacks were reprisals') as established proof of retaliatory intent against civilians. Whether a reprisal occurred is a factual determination requiring evidence of specific intent to coerce the adversary through violence against civilians; the Defence's pleading alone does not suffice."
+        }
+      ],
+      "raw_response": "{\n  \"objections\": [\n    {\n      \"target_argument_id\": \"arg_15d149cd\",\n      \"ground\": \"The argument conflates the legal concept of an indiscriminate attack with a mere lack of precision, failing to establish that the weapon system inherently could not be directed at a specific military objective.\",\n      \"reasoning\": \"Article 51(4)(b) of Additional Protocol I defines an indiscriminate attack as employing a method or means of combat which cannot be directed at a specific military objective. A targeting error of one kilometre does not automatically render a weapon system incapable of direction; it merely mandates stricter precautions or may render the attack unlawful under the proportionality rule in Article 51(5)(b). The legal test requires a determination that the means or method itself precludes targeting, not simply that civilian harm occurred due to inaccuracy.\",\n      \"severity\": \"material\",\n      \"citations\": [\n        {\n          \"type\": \"treaty\",\n          \"instrument\": \"ap_i\",\n          \"article\": \"51(4)(b)\"\n        },\n        {\n          \"type\": \"treaty\",\n          \"instrument\": \"ap_i\",\n          \"article\": \"51(5)(b)\"\n        }\n      ]\n    },\n    {\n      \"target_argument_id\": \"arg_c9075d21\",\n      \"ground\": \"The argument erroneously treats the Defence's characterization of the motive as established fact, rather than challenging the legal sufficiency of the evidence to prove a retaliatory intent.\",\n      \"reasoning\": \"Article 51(6) of Additional Protocol I prohibits reprisals against the civilian population. However, the existence of a retaliatory motive is a factual question. The Defence's argument that the attacks were reprisals is a legal characterization of the evidence; it does not constitute proof of such intent. The Tribunal must assess whether the evidence establishes that the primary purpose was to spread terror or retaliate, not simply whether the Defence raised the issue.\",\n      \"severity\": \"minor\",\n      \"citations\": [\n        {\n          \"type\": \"treaty\",\n          \"instrument\": \"ap_i\",\n          \"article\": \"51(6)\"\n        }\n      ]\n    }\n  ]\n}",
+      "started_at": "2026-11-24T02:26:25.156917Z",
+      "completed_at": "2026-11-24T02:26:26.730502Z",
+      "prompt_tokens": 5817,
+      "completion_tokens": 502,
+      "error": null
+    },
+    {
+      "id": "turn_fc102542",
+      "round_number": 1,
+      "role": "judge",
+      "model_id": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+      "prompt_id": "judge/rule",
+      "prompt_hash": "86b7e16bd62cf4e02273c8f37a988fa9cac0f1df199c15f0b3eea5136666b42f",
+      "arguments": [],
+      "objections": [],
+      "raw_response": "{\"conclusion\": \"Yes. The shelling of Zagreb on 2–3 May 1995 constituted attacks on civilians in violation of the laws and customs of war. The attacks violated the principle of distinction by directing fire at civilian objects — including a main square, shopping streets, a school, the Croatian National Theatre, and a children’s hospital — and were disproportionate, causing excessive civilian harm relative to any concrete and direct military advantage anticipated. The use of non‑guided cluster rockets with a one‑kilometre targeting error at the extreme of their range into a densely populated city centre also amounted to an indiscriminate attack. The reprisal argument fails for lack of proven retaliatory intent, but the violations of distinction and proportionality are established on the facts.\", \"reasoning\": \"Argument arg_74b7fb89 stands unchallenged: the recorded impact points were civilian objects with no evidence of military use, violating Article 51(2) of Additional Protocol I and Article 8(2)(b)(ii) of the Rome Statute. Argument arg_b07fe346 also stands unchallenged: the scale of civilian casualties (five killed, over 160 severely injured on 2 May; two killed, 54 injured on 3 May) from cluster munitions fired into a city centre was clearly excessive in relation to the limited military value of the alleged targets (ministries, airport, presidential palace), violating Article 51(5)(b) of Additional Protocol I and Article 8(2)(b)(iv) of the Rome Statute. Argument arg_15d149cd survives in part: objection obj_a9fcec5f correctly notes that a one‑kilometre error does not automatically render a weapon ‘incapable of being directed’ under Article 51(4)(b), but the same facts — firing at extreme range with a known large error into a concentration of civilians — satisfy Article 51(4)(c) (effects cannot be limited as required) and reinforce the disproportionate finding under Article 51(5)(b). Objection obj_39a4c504 is sustained against arg_c9075d21: the Defence’s legal characterization of the attacks as reprisals does not prove the factual intent required for a reprisal under Article 51(6); that argument is therefore discarded.\", \"confidence\": 0.85, \"confidence_reasoning\": \"The factual record is detailed and uncontested on the key points: weapon characteristics (non‑guided, 1 km error at 50 km, cluster warheads), launch location (extreme range), impact locations (civilian centres), and casualty figures. The legal standards for distinction (Art. 51(2)), proportionality (Art. 51(5)(b)), and indiscriminate effects (Art. 51(4)(c)) are well settled in treaty and customary law. The only contested argument (reprisal) is not necessary to the conclusion. Confidence is not 0.9+ because the Tribunal would still need to make formal findings on the military objective status of each impact site and the precise anticipated advantage, but the available facts strongly support the violations.\", \"rulings\": [{\"objection_id\": \"obj_a9fcec5f\", \"disposition\": \"partial\", \"reasoning\": \"The objection correctly identifies that a targeting error alone does not establish that a weapon system is inherently incapable of being directed at a specific military objective under Article 51(4)(b). However, the same facts — firing at the extreme of the weapon’s range with a known one‑kilometre error into a densely populated urban area — satisfy Article 51(4)(c) (means of combat the effects of which cannot be limited as required) and reinforce the disproportionate attack finding under Article 51(5)(b). The indiscriminate attack argument therefore survives on alternative grounds.\"}, {\"objection_id\": \"obj_39a4c504\", \"disposition\": \"sustained\", \"reasoning\": \"The argument treats the Defence’s legal characterization of the attacks as reprisals as proof of retaliatory intent. Article 51(6) requires a factual determination that the primary purpose was to spread terror or retaliate against the civilian population; a party’s litigation position does not substitute for that evidence. The reprisal argument is therefore unsupported and fails.\"}], \"surviving_argument_ids\": [\"arg_74b7fb89\", \"arg_b07fe346\", \"arg_15d149cd\"], \"novel_objections_raised\": true}",
+      "started_at": "2026-11-24T02:26:26.731609Z",
+      "completed_at": "2026-11-24T02:27:09.829574Z",
+      "prompt_tokens": 6264,
+      "completion_tokens": 2371,
+      "error": null
+    },
+    {
+      "id": "turn_b2b92e65",
+      "round_number": 2,
+      "role": "presenter",
+      "model_id": "groq/openai/gpt-oss-120b",
+      "prompt_id": "presenter/rebuttal",
+      "prompt_hash": "6efbdb2340bf0f0dc09437cc389b8154cf5e8e5e1a354c77c9daed102eac138b",
+      "arguments": [
+        {
+          "id": "arg_389bb166",
+          "claim": "The use of M‑87 Orkan rockets against Zagreb on 2–3 May 1995 was an indiscriminate attack because the weapon’s cluster munition design and documented one‑kilometre targeting error meant it could not be directed at a specific military objective.",
+          "reasoning": "Article 51(4)(b) of Additional Protocol I prohibits attacks that employ a method or means of combat which cannot be directed at a specific military objective. The Orkan rockets, each carrying 288 bomblets that disperse over a wide area, combined with a known targeting error of up to one kilometre at the range used, demonstrate that the means of combat could not be precisely aimed at a discrete target. Deploying such a weapon into densely populated zones (main square, shopping streets, school, airport, theatre, children’s hospital) therefore satisfies the definition of an indiscriminate attack.",
+          "citations": [
+            {
+              "type": "treaty",
+              "instrument": "ap_i",
+              "article": "51",
+              "case_id": null,
+              "paragraph": null,
+              "rule_number": null,
+              "quoted_text": "those which employ a method or means of combat which cannot be directed at a specific military objective;"
+            }
+          ],
+          "resolved_citations": [
+            {
+              "citation": {
+                "type": "treaty",
+                "instrument": "ap_i",
+                "article": "51",
+                "case_id": null,
+                "paragraph": null,
+                "rule_number": null,
+                "quoted_text": "those which employ a method or means of combat which cannot be directed at a specific military objective;"
+              },
+              "status": "resolved",
+              "source_url": "https://ihl-databases.icrc.org/en/ihl-treaties/api-1977",
+              "note": null
+            }
+          ]
+        },
+        {
+          "id": "arg_ff1b37d8",
+          "claim": "The rockets were intentionally directed at civilian objects that were not military objectives, violating the prohibition on attacks against civilian objects.",
+          "reasoning": "Article 51(2) of Additional Protocol I states that the civilian population and individual civilians shall not be the object of attack. The sites hit—Zagreb’s main square, shopping streets, a school, the airport, the Croatian National Theatre and a children’s hospital—are civilian objects not used for military purposes. Intentional targeting of these objects therefore breaches Article 51(2) and the corresponding war‑crime provision of Article 8(2)(b)(ii) of the Rome Statute, which criminalises intentional attacks against civilian objects.",
+          "citations": [
+            {
+              "type": "treaty",
+              "instrument": "ap_i",
+              "article": "51",
+              "case_id": null,
+              "paragraph": null,
+              "rule_number": null,
+              "quoted_text": "The civilian population as such, as well as individual civilians, shall not be the object of attack."
+            },
+            {
+              "type": "treaty",
+              "instrument": "rome_statute",
+              "article": "8(2)(b)(ii)",
+              "case_id": null,
+              "paragraph": null,
+              "rule_number": null,
+              "quoted_text": "Intentionally directing attacks against civilian objects, that is, objects which are not military objectives;"
+            }
+          ],
+          "resolved_citations": [
+            {
+              "citation": {
+                "type": "treaty",
+                "instrument": "ap_i",
+                "article": "51",
+                "case_id": null,
+                "paragraph": null,
+                "rule_number": null,
+                "quoted_text": "The civilian population as such, as well as individual civilians, shall not be the object of attack."
+              },
+              "status": "resolved",
+              "source_url": "https://ihl-databases.icrc.org/en/ihl-treaties/api-1977",
+              "note": null
+            },
+            {
+              "citation": {
+                "type": "treaty",
+                "instrument": "rome_statute",
+                "article": "8(2)(b)(ii)",
+                "case_id": null,
+                "paragraph": null,
+                "rule_number": null,
+                "quoted_text": "Intentionally directing attacks against civilian objects, that is, objects which are not military objectives;"
+              },
+              "status": "resolved",
+              "source_url": "https://www.icc-cpi.int/sites/default/files/RS-Eng.pdf",
+              "note": null
+            }
+          ]
+        },
+        {
+          "id": "arg_9ce3fc59",
+          "claim": "The attacks were disproportionate because the expected civilian harm was clearly excessive in relation to the limited concrete and direct military advantage anticipated.",
+          "reasoning": "Article 51(5)(b) of Additional Protocol I prohibits attacks that may be expected to cause incidental loss of civilian life, injury or damage which would be excessive compared with the concrete and direct military advantage anticipated. The use of cluster munitions with 288 bomblets each, releasing thousands of steel pellets, in a city centre caused five civilian deaths and over 210 injuries, while the alleged military targets (Ministry of Interior, Ministry of Defence, airport, presidential palace) offered at most a marginal advantage given the weapon’s inaccuracy. This imbalance satisfies the proportionality prohibition. The same principle is reflected in Article 8(2)(b)(iv) of the Rome Statute, which criminalises launching an attack with knowledge that it will cause excessive civilian harm.",
+          "citations": [
+            {
+              "type": "treaty",
+              "instrument": "ap_i",
+              "article": "51",
+              "case_id": null,
+              "paragraph": null,
+              "rule_number": null,
+              "quoted_text": "an attack which may be expected to cause incidental loss of civilian life, injury to civilians, damage to civilian objects, or a combination thereof, which would be excessive in relation to the concrete and direct military advantage anticipated."
+            },
+            {
+              "type": "treaty",
+              "instrument": "rome_statute",
+              "article": "8(2)(b)(iv)",
+              "case_id": null,
+              "paragraph": null,
+              "rule_number": null,
+              "quoted_text": "Intentionally launching an attack in the knowledge that such attack will cause incidental loss of life or injury to civilians or damage to civilian objects or widespread, long-term and severe damage to the natural environment which would be clearly excessive in relation to the concrete and direct overall military advantage anticipated;"
+            }
+          ],
+          "resolved_citations": [
+            {
+              "citation": {
+                "type": "treaty",
+                "instrument": "ap_i",
+                "article": "51",
+                "case_id": null,
+                "paragraph": null,
+                "rule_number": null,
+                "quoted_text": "an attack which may be expected to cause incidental loss of civilian life, injury to civilians, damage to civilian objects, or a combination thereof, which would be excessive in relation to the concrete and direct military advantage anticipated."
+              },
+              "status": "resolved",
+              "source_url": "https://ihl-databases.icrc.org/en/ihl-treaties/api-1977",
+              "note": null
+            },
+            {
+              "citation": {
+                "type": "treaty",
+                "instrument": "rome_statute",
+                "article": "8(2)(b)(iv)",
+                "case_id": null,
+                "paragraph": null,
+                "rule_number": null,
+                "quoted_text": "Intentionally launching an attack in the knowledge that such attack will cause incidental loss of life or injury to civilians or damage to civilian objects or widespread, long-term and severe damage to the natural environment which would be clearly excessive in relation to the concrete and direct overall military advantage anticipated;"
+              },
+              "status": "resolved",
+              "source_url": "https://www.icc-cpi.int/sites/default/files/RS-Eng.pdf",
+              "note": null
+            }
+          ]
+        }
+      ],
+      "objections": [],
+      "raw_response": "{\n  \"arguments\": [\n    {\n      \"claim\": \"The use of M‑87 Orkan rockets against Zagreb on 2–3 May 1995 was an indiscriminate attack because the weapon’s cluster munition design and documented one‑kilometre targeting error meant it could not be directed at a specific military objective.\",\n      \"reasoning\": \"Article 51(4)(b) of Additional Protocol I prohibits attacks that employ a method or means of combat which cannot be directed at a specific military objective. The Orkan rockets, each carrying 288 bomblets that disperse over a wide area, combined with a known targeting error of up to one kilometre at the range used, demonstrate that the means of combat could not be precisely aimed at a discrete target. Deploying such a weapon into densely populated zones (main square, shopping streets, school, airport, theatre, children’s hospital) therefore satisfies the definition of an indiscriminate attack.\",\n      \"citations\": [\n        {\n          \"type\": \"treaty\",\n          \"instrument\": \"ap_i\",\n          \"article\": \"51\",\n          \"quoted_text\": \"those which employ a method or means of combat which cannot be directed at a specific military objective;\"\n        }\n      ]\n    },\n    {\n      \"claim\": \"The rockets were intentionally directed at civilian objects that were not military objectives, violating the prohibition on attacks against civilian objects.\",\n      \"reasoning\": \"Article 51(2) of Additional Protocol I states that the civilian population and individual civilians shall not be the object of attack. The sites hit—Zagreb’s main square, shopping streets, a school, the airport, the Croatian National Theatre and a children’s hospital—are civilian objects not used for military purposes. Intentional targeting of these objects therefore breaches Article 51(2) and the corresponding war‑crime provision of Article 8(2)(b)(ii) of the Rome Statute, which criminalises intentional attacks against civilian objects.\",\n      \"citations\": [\n        {\n          \"type\": \"treaty\",\n          \"instrument\": \"ap_i\",\n          \"article\": \"51\",\n          \"quoted_text\": \"The civilian population as such, as well as individual civilians, shall not be the object of attack.\"\n        },\n        {\n          \"type\": \"treaty\",\n          \"instrument\": \"rome_statute\",\n          \"article\": \"8(2)(b)(ii)\",\n          \"quoted_text\": \"Intentionally directing attacks against civilian objects, that is, objects which are not military objectives;\"\n        }\n      ]\n    },\n    {\n      \"claim\": \"The attacks were disproportionate because the expected civilian harm was clearly excessive in relation to the limited concrete and direct military advantage anticipated.\",\n      \"reasoning\": \"Article 51(5)(b) of Additional Protocol I prohibits attacks that may be expected to cause incidental loss of civilian life, injury or damage which would be excessive compared with the concrete and direct military advantage anticipated. The use of cluster munitions with 288 bomblets each, releasing thousands of steel pellets, in a city centre caused five civilian deaths and over 210 injuries, while the alleged military targets (Ministry of Interior, Ministry of Defence, airport, presidential palace) offered at most a marginal advantage given the weapon’s inaccuracy. This imbalance satisfies the proportionality prohibition. The same principle is reflected in Article 8(2)(b)(iv) of the Rome Statute, which criminalises launching an attack with knowledge that it will cause excessive civilian harm.\",\n      \"citations\": [\n        {\n          \"type\": \"treaty\",\n          \"instrument\": \"ap_i\",\n          \"article\": \"51\",\n          \"quoted_text\": \"an attack which may be expected to cause incidental loss of civilian life, injury to civilians, damage to civilian objects, or a combination thereof, which would be excessive in relation to the concrete and direct military advantage anticipated.\"\n        },\n        {\n          \"type\": \"treaty\",\n          \"instrument\": \"rome_statute\",\n          \"article\": \"8(2)(b)(iv)\",\n          \"quoted_text\": \"Intentionally launching an attack in the knowledge that such attack will cause incidental loss of life or injury to civilians or damage to civilian objects or widespread, long-term and severe damage to the natural environment which would be clearly excessive in relation to the concrete and direct overall military advantage anticipated;\"\n        }\n      ]\n    }\n  ]\n}",
+      "started_at": "2026-11-24T02:27:09.832712Z",
+      "completed_at": "2026-11-24T02:27:21.118527Z",
+      "prompt_tokens": 3854,
+      "completion_tokens": 2302,
+      "error": null
+    },
+    {
+      "id": "turn_dc0c412b",
+      "round_number": 2,
+      "role": "attacker_doctrinal",
+      "model_id": "groq/qwen/qwen3.8-27b",
+      "prompt_id": "attacker_doctrinal/challenge",
+      "prompt_hash": "ff65dd655549d04bb36bc155a31a5a130d43a571989b18fc3e37d55baf539685",
+      "arguments": [],
+      "objections": [
+        {
+          "id": "obj_d0bf76c8",
+          "raised_by": "attacker_doctrinal",
+          "target_argument_id": "arg_c9075d21",
+          "ground": "The argument conflates a military motive (retaliation for operations) with the legal definition of reprisals against civilians.",
+          "reasoning": "Article 51(6) prohibits reprisals against the civilian population. Conduct during 'Operation Flash' involved armed forces, not the civilian population of Zagreb. Retaliation for military operations is not a 'reprisal' against civilians under AP I. The Defence's alleged motive does not satisfy the element of directing violence at civilians for the purpose of coercing the adversary to cease hostilities.",
+          "citations": [
+            {
+              "type": "treaty",
+              "instrument": "ap_i",
+              "article": "51(6)",
+              "case_id": null,
+              "paragraph": null,
+              "rule_number": null,
+              "quoted_text": null
+            }
+          ],
+          "resolved_citations": [
+            {
+              "citation": {
+                "type": "treaty",
+                "instrument": "ap_i",
+                "article": "51(6)",
+                "case_id": null,
+                "paragraph": null,
+                "rule_number": null,
+                "quoted_text": null
+              },
+              "status": "resolved",
+              "source_url": "https://ihl-databases.icrc.org/en/ihl-treaties/api-1977",
+              "note": null
+            }
+          ],
+          "severity": "fatal",
+          "disposition": "sustained",
+          "disposition_reasoning": "The objection correctly distinguishes retaliation for military operations (Operation Flash) from a reprisal against the civilian population prohibited by Article 51(6) AP I. A reprisal against civilians requires that the violence be directed at civilians for the purpose of compelling the adversary to cease unlawful conduct; mere retaliation for a military defeat does not meet this definition. The argument arg_c9075d21 conflates the two concepts."
+        }
+      ],
+      "raw_response": "{\n  \"objections\": [\n    {\n      \"target_argument_id\": \"arg_c9075d21\",\n      \"ground\": \"The argument conflates a military motive (retaliation for operations) with the legal definition of reprisals against civilians.\",\n      \"reasoning\": \"Article 51(6) prohibits reprisals against the civilian population. Conduct during 'Operation Flash' involved armed forces, not the civilian population of Zagreb. Retaliation for military operations is not a 'reprisal' against civilians under AP I. The Defence's alleged motive does not satisfy the element of directing violence at civilians for the purpose of coercing the adversary to cease hostilities.\",\n      \"severity\": \"fatal\",\n      \"citations\": [\n        {\n          \"type\": \"treaty\",\n          \"instrument\": \"ap_i\",\n          \"article\": \"51(6)\"\n        }\n      ]\n    }\n  ]\n}",
+      "started_at": "2026-11-24T02:27:21.119837Z",
+      "completed_at": "2026-11-24T02:27:22.162411Z",
+      "prompt_tokens": 6432,
+      "completion_tokens": 209,
+      "error": null
+    },
+    {
+      "id": "turn_73136edf",
+      "round_number": 2,
+      "role": "judge",
+      "model_id": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+      "prompt_id": "judge/rule",
+      "prompt_hash": "30484382585bd51abe2a2ed3cc67688b7ec05472d9f309ca3823c2aa5b834bc0",
+      "arguments": [],
+      "objections": [],
+      "raw_response": "{\"conclusion\": \"Yes. The shelling of Zagreb on 2–3 May 1995 constituted attacks on civilians in violation of the laws and customs of war. The attacks were indiscriminate, directed at civilian objects, and disproportionate.\", \"reasoning\": \"The sustained objections narrow but do not defeat the case. Objection obj_a9fcec5f correctly notes that a 1 km targeting error alone does not establish that the M-87 Orkan is inherently incapable of being directed at a specific military objective under Article 51(4)(b) of AP I; however, the weapon's use at extreme range with cluster munitions dispersing 288 bomblets each over a wide area in a densely populated city centre renders the attack indiscriminate under Article 51(4)(a) (treating a city as a single military objective) and Article 51(4)(c) (effects cannot be limited as required). Objections obj_39a4c504 and obj_d0bf76c8 properly challenge the reprisal argument (arg_c9075d21) on factual and definitional grounds, so that ground is set aside. The surviving arguments — arg_74b7fb89/arg_ff1b37d8 (attacks on civilian objects: main square, shopping streets, school, theatre, children's hospital) under Article 51(2) AP I and Article 8(2)(b)(ii) Rome Statute, and arg_b07fe346/arg_9ce3fc59 (disproportionate attacks) under Article 51(5)(b) AP I and Article 8(2)(b)(iv) Rome Statute — are fully supported by the facts. The civilian harm (7 killed, >210 injured) was clearly excessive relative to any concrete and direct military advantage from striking the identified targets (ministries, airport, presidential palace) with a weapon system known to have a 1 km circular error probable at 50 km range firing cluster munitions.\", \"confidence\": 0.88, \"confidence_reasoning\": \"The factual record is detailed and uncontested: the weapon, its range, its error, its munitions, the locations struck, and the casualties. The legal standards (distinction, proportionality, prohibition on indiscriminate attacks) are settled treaty and customary law. The only genuine contest was the reprisal characterization, which the objections correctly undermined. The remaining violations are clear on the facts and law.\", \"rulings\": [{\"objection_id\": \"obj_a9fcec5f\", \"disposition\": \"sustained\", \"reasoning\": \"The objection correctly identifies that Article 51(4)(b) AP I addresses weapons that by their nature cannot be directed at a specific military objective, not merely inaccurate weapons. A 1 km targeting error engages the proportionality rule (Art. 51(5)(b)) and the prohibition on area bombardment (Art. 51(4)(a)), not automatically Art. 51(4)(b). The argument arg_15d149cd (and its duplicate arg_389bb166) is therefore narrowed but not fatal to the overall conclusion.\"}, {\"objection_id\": \"obj_39a4c504\", \"disposition\": \"sustained\", \"reasoning\": \"The argument arg_c9075d21 treats the Defence's legal characterization ('the attacks were reprisals') as established proof of retaliatory intent against civilians. Whether a reprisal occurred is a factual determination requiring evidence of specific intent to coerce the adversary through violence against civilians; the Defence's pleading alone does not suffice.\"}, {\"objection_id\": \"obj_d0bf76c8\", \"disposition\": \"sustained\", \"reasoning\": \"The objection correctly distinguishes retaliation for military operations (Operation Flash) from a reprisal against the civilian population prohibited by Article 51(6) AP I. A reprisal against civilians requires that the violence be directed at civilians for the purpose of compelling the adversary to cease unlawful conduct; mere retaliation for a military defeat does not meet this definition. The argument arg_c9075d21 conflates the two concepts.\"}], \"surviving_argument_ids\": [\"arg_74b7fb89\", \"arg_ff1b37d8\", \"arg_b07fe346\", \"arg_9ce3fc59\"], \"novel_objections_raised\": false}",
+      "started_at": "2026-11-24T02:27:22.163284Z",
+      "completed_at": "2026-11-24T02:27:54.491227Z",
+      "prompt_tokens": 7039,
+      "completion_tokens": 2772,
+      "error": null
+    }
+  ],
+  "timestamp": "2026-11-24T02:27:54.492695+00:00",
+  "duration_seconds": 128.8203148850007,
+  "error": null,
+  "status": "completed",
+  "prompt_hashes": {
+    "attacker_doctrinal/challenge.md": "c18ca824b618334ab62a0bdd0e023a11c84f960efcc8ce04fae50385ff74933c",
+    "attacker_evidentiary/challenge.md": "c410b10f2db4ae73c4dec383ad7b1a5bfcc329235db9f0eb9128b20b79610f31",
+    "judge/rule.md": "aa219aad8969a565ef33bf3ef9552686f4399060c095da40301fd9a64949b2b7",
+    "presenter/opening.md": "9bffac26aa877e363860ce5ac0d0caf129b3aa32e86f5f91aeda833bd8c2afaa",
+    "presenter/rebuttal.md": "789d210f98051a00834f60e20e08a8a177622d621b9a7b94b71a72deaa31b8cd",
+    "shared/_citation_rules.md": "1be5b67127584968ece473769111c87d58106ee5ddbbd18ea31b3e714acdc4df",
+    "shared/_context.md": "f0b6d7b1215cdc2c5a8eed627167604853a398046f170a8cd9e93f54c972fe45",
+    "shared/attacker_doctrinal_system.md": "6921bde09c2dc084a3535784995329ff41a74f510a73ff374860e46c543f65b2",
+    "shared/attacker_evidentiary_system.md": "8e94062f81f1dad18a35bd65df9d19fa395e904cd1a4eef749aefd83d05dc02f",
+    "shared/judge_system.md": "ba07c6da09308e40937efa968d708dcd39db5cae8d4ce4271a7ee5354effd9e0",
+    "shared/presenter_system.md": "844587ced1044fc1cbc5f4cada452c4277b7cef334388230e61dc4dfcf25ff61"
+  },
+  "composite_prompt_hash": "8205576bb48474f0b40d21a50bd43aa2ce80ebd9d475d8e9eb8590b7d80e357c",
+  "corpus": {
+    "instruments": 24,
+    "locators": 3482,
+    "content_hash": "8ffefb5a30ab8e91dcaaaa51f92a76abd5a5f5f96a5153f2b3565b7e31974010"
+  },
+  "model_roster": {
+    "presenter": "groq/openai/gpt-oss-120b",
+    "attacker_doctrinal": "groq/qwen/qwen3.8-27b",
+    "attacker_evidentiary": "groq/openai/gpt-oss-20b",
+    "judge": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free"
+  },
+  "embedding_model": "BAAI/bge-large-en-v1.5",
+  "judge_attempts": 2,
+  "judge_failures": 0,
+  "judge_failed": false
+}
