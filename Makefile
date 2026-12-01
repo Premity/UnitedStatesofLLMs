@@ -219,6 +219,12 @@ eval-settings: ## Show this machine's evaluation settings and check them against
 eval-freeze: ## Record this machine's settings as the frozen ones (then commit the file)
 	uv run python -m harness.settings --freeze
 
+.PHONY: pages
+pages: ## Build the static site of recorded runs (GitHub Pages) into runtime/frontend/dist
+	python3 evaluation/harness/pages.py --out runtime/frontend/public/runs
+	cd runtime/frontend && VITE_STATIC_RUNS=1 npx vite build --base=/UnitedStatesofLLMs/
+	@echo "Preview: cd runtime/frontend && npx vite preview --base=/UnitedStatesofLLMs/"
+
 .PHONY: eval-report
 eval-report: ## Rebuild the evaluation report from existing results
 	uv run python -m metrics.report

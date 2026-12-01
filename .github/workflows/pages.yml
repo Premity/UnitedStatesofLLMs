@@ -1,0 +1,62 @@
+name: Pages
+
+# Publishes the recorded evaluation runs as a static site: the frontend built
+# with a run browser in place of the question form, and every scored result
+# turned into a replay. Deployed from the `pages` branch, which carries the
+# site and is not merged into develop; the github-pages environment must allow
+# that branch to deploy.
+on:
+  push:
+    branches: [pages]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time; a newer push does not cancel one in progress.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build site
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      # The converter uses the standard library only, so no uv sync is needed.
+      - name: Turn the scored results into replays
+        run: python3 evaluation/harness/pages.py --out runtime/frontend/public/runs
+
+      - name: Install frontend dependencies
+        working-directory: runtime/frontend
+        run: npm install
+
+      - name: Build
+        working-directory: runtime/frontend
+        env:
+          VITE_STATIC_RUNS: "1"
+        # Pages serves a project site under /<repository>/.
+        run: npx vite build --base=/${{ github.event.repository.name }}/
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: runtime/frontend/dist
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
